@@ -105,4 +105,4 @@ None yet. Corrections go here on `main`, and in a new tag if files change. If yo
 ## Cite
 
 - Use `CITATION.cff` (GitHub's "Cite this repository" button reads it).
-- Each tagged release is archived on Zenodo with a DOI. The DOI for v1.0.0 is added to this README on `main` once Zenodo mints it.
+- v1.0.0 is archived on Zenodo: https://doi.org/10.5281/zenodo.25245312
