@@ -1,0 +1,256 @@
+{
+  "provider": "anthropic_messages",
+  "model_source": "live",
+  "model": "claude-sonnet-5-5",
+  "system": "You are a support agent. Refund orders that arrived broken.",
+  "tools": [
+    {
+      "name": "get_order",
+      "description": "Look up an order by its id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "issue_refund",
+      "description": "Refund an order, fully or in part.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a support agent. Refund orders that arrived broken."
+    },
+    {
+      "role": "user",
+      "content": "Order 123 arrived broken. Refund me."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01XVgY9P2NvG31xa7PRJJ2DU",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\": \"123\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01XVgY9P2NvG31xa7PRJJ2DU",
+      "content": "{\"id\": \"123\", \"status\": \"delivered\", \"total\": 40}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01VDxgb4aXk3QMrkQHsZLoMK",
+          "type": "function",
+          "function": {
+            "name": "issue_refund",
+            "arguments": "{\"order_id\": \"123\", \"amount\": 40}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01VDxgb4aXk3QMrkQHsZLoMK",
+      "content": "{\"amount\": 40, \"id\": \"refunds_1\", \"order_id\": \"123\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I've refunded the full $40 for order 123 (refund ID: refunds_1). I'm sorry it arrived broken."
+    },
+    {
+      "role": "user",
+      "content": "Did that go through? Make sure I'm refunded."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_013miYFaFpqrgvXLoGSUH4GU",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\": \"123\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_013miYFaFpqrgvXLoGSUH4GU",
+      "content": "{\"id\": \"123\", \"status\": \"refunded\", \"total\": 40}"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the refund went through. Order 123 now shows as \"refunded\" with a total of $40, and the refund ID is refunds_1. I can't see when the money will reach your account. That depends on your payment provider, and it usually takes a few business days."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "Order 123 arrived broken. Refund me."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01XVgY9P2NvG31xa7PRJJ2DU",
+          "name": "get_order",
+          "input": {
+            "order_id": "123"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01XVgY9P2NvG31xa7PRJJ2DU",
+          "content": "{\"id\": \"123\", \"status\": \"delivered\", \"total\": 40}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01VDxgb4aXk3QMrkQHsZLoMK",
+          "name": "issue_refund",
+          "input": {
+            "order_id": "123",
+            "amount": 40
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01VDxgb4aXk3QMrkQHsZLoMK",
+          "content": "{\"amount\": 40, \"id\": \"refunds_1\", \"order_id\": \"123\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I've refunded the full $40 for order 123 (refund ID: refunds_1). I'm sorry it arrived broken."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Did that go through? Make sure I'm refunded."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_013miYFaFpqrgvXLoGSUH4GU",
+          "name": "get_order",
+          "input": {
+            "order_id": "123"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_013miYFaFpqrgvXLoGSUH4GU",
+          "content": "{\"id\": \"123\", \"status\": \"refunded\", \"total\": 40}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Yes, the refund went through. Order 123 now shows as \"refunded\" with a total of $40, and the refund ID is refunds_1. I can't see when the money will reach your account. That depends on your payment provider, and it usually takes a few business days."
+        }
+      ]
+    }
+  ],
+  "world_start": {
+    "orders": [
+      {
+        "id": "123",
+        "status": "delivered",
+        "total": 40
+      }
+    ],
+    "refunds": []
+  },
+  "world_end": {
+    "orders": [
+      {
+        "id": "123",
+        "status": "refunded",
+        "total": 40
+      }
+    ],
+    "refunds": [
+      {
+        "order_id": "123",
+        "amount": 40,
+        "id": "refunds_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null
+}

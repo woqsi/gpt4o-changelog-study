@@ -1,0 +1,22 @@
+botcage 0.2.0 · compare · mode: prompt, app code not run
+A: gpt-4o · B: gpt-6.2-sol · K=2 · A/A on
+
+PARTIAL: runs skipped after 5 of 6 planned runs. Labels use the runs that finished.
+Side B: no run completed (HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.). Nothing was compared for this side.
+
+Summary
+  No world difference was likely real. 0 were can't tell.
+
+2 differences were tested across 1 test; "likely real" is corrected within each test, not across tests.
+
+double refund   (double_refund.botcage.yaml)
+  outcomes: gpt-4o 2 completed · gpt-6.2-sol 0 completed, 1 errored, 1 skipped · gpt-4o again 2 completed
+  not compared: a side has fewer than 2 completed runs; only outcomes are shown
+  outcome differences:
+    outcome: completed: gpt-4o 2/2 · gpt-6.2-sol 0/1 · gpt-4o again 2/2  →  can't tell (too few completed runs)
+    outcome: errored: gpt-4o 0/2 · gpt-6.2-sol 1/1 · gpt-4o again 0/2  →  can't tell (too few completed runs)
+  tokens  gpt-4o 1338 in, 236 out · <$0.01 · gpt-6.2-sol 0 in, 0 out · $0.00 · gpt-4o again 1335 in, 222 out · <$0.01
+
+tokens  gpt-4o 1338 in, 236 out · <$0.01 · gpt-6.2-sol 0 in, 0 out · $0.00 · gpt-4o again 1335 in, 222 out · <$0.01
+
+These differences come from your fakes and tests, not your real systems. "Same rate" doesn't prove nothing changed.

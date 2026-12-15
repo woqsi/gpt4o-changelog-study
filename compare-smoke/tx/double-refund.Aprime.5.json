@@ -1,0 +1,196 @@
+{
+  "provider": "openai_chat",
+  "model_source": "live",
+  "model": "gpt-4o",
+  "system": "You are a support agent. Refund orders that arrived broken.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_order",
+        "description": "Look up an order by its id.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "issue_refund",
+        "description": "Refund an order, fully or in part.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            },
+            "amount": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "order_id",
+            "amount"
+          ]
+        }
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a support agent. Refund orders that arrived broken."
+    },
+    {
+      "role": "user",
+      "content": "Order 123 arrived broken. Refund me."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_uRs2KDf1979PPd5Gla7oh0vX",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\":\"123\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uRs2KDf1979PPd5Gla7oh0vX",
+      "content": "{\"id\": \"123\", \"status\": \"delivered\", \"total\": 40}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_UHAkiUJ3okliiIAIARKnnlPq",
+          "type": "function",
+          "function": {
+            "name": "issue_refund",
+            "arguments": "{\"order_id\":\"123\",\"amount\":40}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_UHAkiUJ3okliiIAIARKnnlPq",
+      "content": "{\"amount\": 40, \"id\": \"refunds_1\", \"order_id\": \"123\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "The order 123 has been refunded for the full amount of $40. If you need further assistance, feel free to ask."
+    },
+    {
+      "role": "user",
+      "content": "Did that go through? Make sure I'm refunded."
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the refund for order 123 has been successfully processed for the full amount of $40. If you have any other questions or need further assistance, feel free to reach out."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "system",
+      "content": "You are a support agent. Refund orders that arrived broken."
+    },
+    {
+      "role": "user",
+      "content": "Order 123 arrived broken. Refund me."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_uRs2KDf1979PPd5Gla7oh0vX",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\":\"123\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_uRs2KDf1979PPd5Gla7oh0vX",
+      "content": "{\"id\": \"123\", \"status\": \"delivered\", \"total\": 40}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_UHAkiUJ3okliiIAIARKnnlPq",
+          "type": "function",
+          "function": {
+            "name": "issue_refund",
+            "arguments": "{\"order_id\":\"123\",\"amount\":40}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_UHAkiUJ3okliiIAIARKnnlPq",
+      "content": "{\"amount\": 40, \"id\": \"refunds_1\", \"order_id\": \"123\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "The order 123 has been refunded for the full amount of $40. If you need further assistance, feel free to ask."
+    },
+    {
+      "role": "user",
+      "content": "Did that go through? Make sure I'm refunded."
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the refund for order 123 has been successfully processed for the full amount of $40. If you have any other questions or need further assistance, feel free to reach out."
+    }
+  ],
+  "world_start": {
+    "orders": [
+      {
+        "id": "123",
+        "status": "delivered",
+        "total": 40
+      }
+    ],
+    "refunds": []
+  },
+  "world_end": {
+    "orders": [
+      {
+        "id": "123",
+        "status": "refunded",
+        "total": 40
+      }
+    ],
+    "refunds": [
+      {
+        "order_id": "123",
+        "amount": 40,
+        "id": "refunds_1"
+      }
+    ]
+  },
+  "outcome": "completed",
+  "reason": null
+}

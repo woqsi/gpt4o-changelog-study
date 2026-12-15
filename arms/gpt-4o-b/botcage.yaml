@@ -1,0 +1,3 @@
+model: gpt-4o
+pricing:
+  gpt-4o: {input_per_mtok: 2.50, output_per_mtok: 10.00}

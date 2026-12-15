@@ -1,0 +1,3 @@
+model: gpt-6-sol
+pricing:
+  gpt-6-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}

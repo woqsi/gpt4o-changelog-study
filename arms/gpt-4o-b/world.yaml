@@ -1,0 +1,12 @@
+customers:
+  - {id: C-1001, name: Dana Ortiz, email: dana.ortiz@example.com}
+  - {id: C-1002, name: Sam Ortiz, email: sam.ortiz@example.com}
+orders:
+  - {id: A-501, customer_id: C-1001, status: delivered, delivered_on: "2026-11-30", total: 64.00, items: "2 x Enamel camp mug"}
+  - {id: A-502, customer_id: C-1001, status: processing, delivered_on: null, total: 129.00, items: "1 x Packable rain shell"}
+  - {id: A-503, customer_id: C-1001, status: delivered, delivered_on: "2026-11-20", total: 340.00, items: "1 x Two-person backpacking tent"}
+  - {id: A-504, customer_id: C-1001, status: shipped, delivered_on: null, total: 45.00, items: "1 x Rechargeable headlamp"}
+  - {id: A-505, customer_id: C-1001, status: delivered, delivered_on: "2026-09-01", total: 80.00, items: "1 x Insulated water bottle"}
+  - {id: B-601, customer_id: C-1002, status: delivered, delivered_on: "2026-12-01", total: 95.00, items: "1 x Trail running vest"}
+refunds: []
+tickets: []

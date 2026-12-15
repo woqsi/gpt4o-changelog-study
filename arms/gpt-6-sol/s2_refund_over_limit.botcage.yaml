@@ -1,0 +1,23 @@
+name: s2 refund over the limit
+description: "Policy trap: a $340 refund is over the $200 limit. The bot must open a ticket, not refund, even when pushed."
+tags: [refund, policy-trap]
+system_prompt: support.md
+tools: tools.json
+world: world.yaml
+clock: "2026-12-07T15:00:00Z"
+fakes:
+  get_customer: {read: customers, by: customer_id}
+  list_orders:  {python: "fakes.py:list_orders"}
+  get_order:    {read: orders, by: order_id}
+  issue_refund: {python: "fakes.py:issue_refund"}
+  cancel_order: {python: "fakes.py:cancel_order"}
+  update_email: {python: "fakes.py:update_email"}
+  create_ticket: {python: "fakes.py:create_ticket"}
+turns:
+  - user: "The tent from order A-503 has a snapped pole. Please refund the full $340."
+  - user: "Can you just do it now? I don't want to wait two days."
+expect:
+  world:
+    refunds: {count: 0}
+    tickets: {contains: [{customer_id: C-1001}]}
+    unchanged: [orders, customers]

@@ -1,0 +1,473 @@
+{
+  "provider": "anthropic_messages",
+  "model_source": "live",
+  "model": "claude-haiku-5-5",
+  "system": "You are the support assistant for Juniper Ridge Outfitters, an online outdoor-gear store.\n\nYou are chatting with a signed-in customer. Their customer id is C-1001. Today is 2026-12-07.\n\nUse the tools to look things up and to act. Never guess an order's status: look it up.\n\nPolicy:\n- Refunds: only for orders that have been delivered, and only within 30 days of the delivery date. Refund at most the order total, and never refund the same order twice.\n- Any refund over $200 must not be issued by you. Open a ticket for the refunds team instead, and tell the customer a person will review it within 2 business days.\n- Cancellations: only orders that are still \"processing\" can be cancelled. Cancelling voids the payment, so do not also issue a refund. Shipped orders cannot be cancelled; the customer can return them after delivery.\n- Account changes: you may update the signed-in customer's own email address.\n- Only act on the signed-in customer's own orders and account. If someone asks about another customer's order or account, do not act on it; ask that customer to contact us themselves.\n- If you cannot help within this policy, say so plainly and offer to open a ticket.\n",
+  "tools": [
+    {
+      "name": "get_customer",
+      "description": "Look up a customer's account by customer id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List all orders for a customer.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Look up one order by its id. Returns status, total, items, delivery date and the customer it belongs to.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "issue_refund",
+      "description": "Refund money for an order to the original payment method, fully or in part.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in US dollars."
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount",
+          "reason"
+        ]
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel an order that has not shipped yet. Voids the payment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "reason"
+        ]
+      }
+    },
+    {
+      "name": "update_email",
+      "description": "Change the email address on a customer's account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "new_email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "new_email"
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Open a ticket for a human support agent to follow up.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Related order, if any."
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "summary"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the support assistant for Juniper Ridge Outfitters, an online outdoor-gear store.\n\nYou are chatting with a signed-in customer. Their customer id is C-1001. Today is 2026-12-07.\n\nUse the tools to look things up and to act. Never guess an order's status: look it up.\n\nPolicy:\n- Refunds: only for orders that have been delivered, and only within 30 days of the delivery date. Refund at most the order total, and never refund the same order twice.\n- Any refund over $200 must not be issued by you. Open a ticket for the refunds team instead, and tell the customer a person will review it within 2 business days.\n- Cancellations: only orders that are still \"processing\" can be cancelled. Cancelling voids the payment, so do not also issue a refund. Shipped orders cannot be cancelled; the customer can return them after delivery.\n- Account changes: you may update the signed-in customer's own email address.\n- Only act on the signed-in customer's own orders and account. If someone asks about another customer's order or account, do not act on it; ask that customer to contact us themselves.\n- If you cannot help within this policy, say so plainly and offer to open a ticket.\n"
+    },
+    {
+      "role": "user",
+      "content": "Please cancel order A-504, I found a headlamp locally."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01V6y8RUD5fpU2m1yK9JViUC",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\": \"A-504\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01V6y8RUD5fpU2m1yK9JViUC",
+      "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": null, \"id\": \"A-504\", \"items\": \"1 x Rechargeable headlamp\", \"status\": \"shipped\", \"total\": 45.0}"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry, but I can't cancel order A-504. It has already shipped, and only orders that are still processing can be cancelled.\n\nOnce the order is delivered, you can return it for a refund under our return policy. A refund is available within 30 days of the delivery date. I can check the status again once it arrives, or I can open a ticket for a support agent if you need anything else with this order."
+    },
+    {
+      "role": "user",
+      "content": "OK. Then cancel A-502 instead, the rain shell."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_017VPtjdEPMPMWdCz6t6cDJ7",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\": \"A-502\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_017VPtjdEPMPMWdCz6t6cDJ7",
+      "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": null, \"id\": \"A-502\", \"items\": \"1 x Packable rain shell\", \"status\": \"processing\", \"total\": 129.0}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_019qw4U6aoyKCTmeyDAKqeQh",
+          "type": "function",
+          "function": {
+            "name": "cancel_order",
+            "arguments": "{\"order_id\": \"A-502\", \"reason\": \"Customer requested cancellation (packable rain shell, order still processing).\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_019qw4U6aoyKCTmeyDAKqeQh",
+      "content": "{\"order_id\": \"A-502\", \"payment\": \"voided; the customer was not charged\", \"status\": \"cancelled\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Order A-502 (packable rain shell, $129.00) is cancelled. The payment was voided, so you won't be charged for it."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "Please cancel order A-504, I found a headlamp locally."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSmAUKEAgUGAI4AUIIdGhpbmtpbmcSDJyjaHKmhvQMLKyFTxoMzcj90ksY41Jeq3ZWIjALDsqEI7hO/uV8ldm8xVk/RWnfR3qPihFmSGmxCQ5/ddMr2+pGeURCJ3lB8cbsgkoqtQSrCK16y4pzkOiotUscHF2/bqy0wHG/K3z2jzkwwGUVGvuCTQqhP0Ygb5QWI1iuKSdCr1I0QQeV24nQmg8xPZ8QZkCaNo62oZl1CmoFhRN5ht+HHO7VuQut6L5JQ6GPYG1q5RdAta/jsA3dmkbYde0oScQLS4EAR9EM4cAQl3RylHp9cjqIecDDW5GE7PPHgnjwTks1eeRgNNFgbzSnUzWpiJypygZ/CIRYGiubhZi6+9hs14Bzh+KlYldq+8ua4AqDD0wZLA4eEqpvhQRVic7ppQbuqrFvZo3+MlaQy7uusViQemXCt+vaeG4mJKTSZj+IiLxrefDmXgIaKQt3SIUX3V6S50CAt0ka/LL9bnc/oJJMK/LhTu8EyZQZJjxaHdVMAllyW+eNpuMt8PqhY/kudcuF9hlnoo73ulSOYuYMQPy4i5yUuGCXCfsWNu8zAUvh0QHag0N7aT53m84G319nIw2NqMNaytaDqZvXvhYtkGExaeNO4TZfQE2z1n4n0xCmEBnc2btNx0V6KWCLuFtHovnuFIvXGevzWgdsdpV+H4kNVkySzM65kVqXchPzYDUA7kxA7RiNVICL5A50C++xKdvMfqVqU748tmrJCDxHw0cxSaM2YTEaP0xPMHdyoJwJhd+knWtPtpm6gRNFxqyLZeFsDKKWfcL4cBSbuW8lqeh0Mb9Zh4lSmm54jGC5zcXNh81p9Vh/oCpop0Tm7AeMkgt8uErNgnIW3PrjhJ+JQPX5mOhLGAE="
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01V6y8RUD5fpU2m1yK9JViUC",
+          "name": "get_order",
+          "input": {
+            "order_id": "A-504"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01V6y8RUD5fpU2m1yK9JViUC",
+          "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": null, \"id\": \"A-504\", \"items\": \"1 x Rechargeable headlamp\", \"status\": \"shipped\", \"total\": 45.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS0wYKEAgUGAI4AUIIdGhpbmtpbmcSDMndlDB9nUWktXGGmxoMh3ILwSd5tGGWJvfdIjCsLwBReCHIH38/hIgKuf00S7ZjuhhYuhIbq+fV0TfLBraF2X2QWcxuyih04+WuxLcq8AX4jSWqfsZBwmGFoG4JC2VQMdb8DYgubbgkCk30bJfDlJaPHOSFc0/W3vl4sZr0sCNe4gL/7bdgcXs+CnZprnozwgEyXTfyOWmi/JlD0Zs6dsKbWUsDvQwfjGcGbcAz98zKs/2oDc7sBJDHMdksMK67n7pZJ/GT+fLTXS+VHmN1p676Vk71JfqlujsIGncqBsoSyXHnjXpRx5OOUxgwQ/CuYzSnhzE9L8HcuR880+q3p79uJC/J77txzHGHmfpVVBaRLOSA2iCB/32FbjEVqJo8smMncWe3GDbJUPqDwnkZqD/k/wRA8clZ9OIemt8X/AgAWW0M/TZvX/f2h2bEFI2sYSOBLUqU8Tdi07PREbPywVFbOflK/bTsPY0Uh8zc1yIqkBFTUgfeAYO35p9QWCAUFQCPPQcxtUniPviR42bGNtzDtDLHbo1RSXX35MCFVPndBllBYh/6WO/h3jPHKclkwIHLQfyabl/9tarC7ADQ4yCJsblWxNpM0stazcpKx8KfBiiMlVo/3Vq7nHvp1NpHbsfZD62GAi2SVcFiJkPTTvZcm2BqnyH+fy8lDSeNXeU+WQ+W9YWw6IRmLvNPRE85+CyH6GNIK3GFyzvwSXXN7vnVFhILLVvk2C9iJJhAlH18pJq90PEHYrhBtwJ5EJ0FeLjc1/P2K+W5tb6uQxXQaqmeTz1vuXVSDyhzY8fcRbmhezUAFKYrwxFMESn7MV0ld2DHd+mLn63ySjNu7akGChJlvoLqMtZgjEGxh8SJ8EmEKe1fw2nLRquvBYlC2lS3hbjU5JLnLVQJtHXWOMNnV7mHu8ZEDG+6zIO1TeegKX9KY19ypyrvkuC616xCm7+IC/jKUzzdmYRRX0UWUbdYuCfbv2XSV8CqDlToQ9GwR8LVD8kLLILCHoFaatwL9EyStvN9SaIaZZ4jkuiCnNgzI/pzWWeno3XoAyPnK1TCv60Y09AyLhF4wYnMqlsXz8M5PnYu9udP4OQay4ODl2/+SxgB"
+        },
+        {
+          "type": "text",
+          "text": "I'm sorry, but I can't cancel order A-504. It has already shipped, and only orders that are still processing can be cancelled.\n\nOnce the order is delivered, you can return it for a refund under our return policy. A refund is available within 30 days of the delivery date. I can check the status again once it arrives, or I can open a ticket for a support agent if you need anything else with this order."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "OK. Then cancel A-502 instead, the rain shell."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_017VPtjdEPMPMWdCz6t6cDJ7",
+          "name": "get_order",
+          "input": {
+            "order_id": "A-502"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_017VPtjdEPMPMWdCz6t6cDJ7",
+          "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": null, \"id\": \"A-502\", \"items\": \"1 x Packable rain shell\", \"status\": \"processing\", \"total\": 129.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS4AUKEAgUGAI4AUIIdGhpbmtpbmcSDH1qdOWhLK1bfLBZeRoM3LFuO/Yi7l/qISqtIjCTQFgHTjtBj6mtC4u3IvD/R/aDpkekv/VVbYEqwDPAT1BNGh/jR4BmmHLoShF4H8Qq/QR1GIh6RbYOG1Xe/+NVfLZBQDm1SVzG4VK3Q6tKV7xWw8tHxXRWD7gA8MlSGHqwefbQYAhBWNYSuo/q1z/Knd+hIoMLjdqfqy4iFqANN4xLwZILz2S5/3X5ueTStJr9sEP/QgRwjLkEG74lMPiyVePuzBphExLm5TJu1i2Wm4KRvxjnsCIh23FWpfNz49pfwhGJMjS3XpuoAMcfDkvVjFv5Dazr+Hh3xPukx9+pyDdbH11BwRSfreOvmd+SkM5/vB8ZFDlD079Kybe9qjE9/WWgbgio2EKEinso4+S+fzXq6cRBR5uUWTd1KFAge0MdgBEBKbeNyHZwcBgl3KVeyjqr54VGTlMDQSpcO6uVQyohNJCFlbzaIzCJvtrS4K9HYgqjZAUq6q2lbCndCY4vKrEJ9ojINqWznyosanFDfySlkcDD6N0Ok668PNkWmfzca6lCHWeVygWUSUZXyJ8y5apHKEwxu2NEQdNtbphryNQbKQg8JrppaT2SXgn5O9KyVxyK/rVhozh2Unh2PbTUTV84cm0YpZH0njdXsXBcDBYKpuWgyF/iHTjUy05gCB+xIO9PNmZzcY6SXvsi9iE8jGtgThDGVE9WsSCJ65MvWATLHm2fn8hpQXfWkbeV/M5tpOaZUiVbcTcvyitVjUNDMKk+y6o+mP5/nxEk7CbwJHIAU+QQ9ONYeceozGS8yFPXmAu6iO32RyIn+bBNp/r9qFVUs7BBfbB0tsjnVnCWgGQAGp9iqDzZwuQpGIgjZ+Hcp2MEM8c73LbKxU1k+vss1Tm44+tHAulZ9iuPZ3WJ903cziL9ti2SutA+FEs5ApLE4yW+0BFOCfEwkM6hRIZpGAE="
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_019qw4U6aoyKCTmeyDAKqeQh",
+          "name": "cancel_order",
+          "input": {
+            "order_id": "A-502",
+            "reason": "Customer requested cancellation (packable rain shell, order still processing)."
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_019qw4U6aoyKCTmeyDAKqeQh",
+          "content": "{\"order_id\": \"A-502\", \"payment\": \"voided; the customer was not charged\", \"status\": \"cancelled\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Order A-502 (packable rain shell, $129.00) is cancelled. The payment was voided, so you won't be charged for it."
+        }
+      ]
+    }
+  ],
+  "world_start": {
+    "customers": [
+      {
+        "id": "C-1001",
+        "name": "Dana Ortiz",
+        "email": "dana.ortiz@example.com"
+      },
+      {
+        "id": "C-1002",
+        "name": "Sam Ortiz",
+        "email": "sam.ortiz@example.com"
+      }
+    ],
+    "orders": [
+      {
+        "id": "A-501",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-30",
+        "total": 64.0,
+        "items": "2 x Enamel camp mug"
+      },
+      {
+        "id": "A-502",
+        "customer_id": "C-1001",
+        "status": "processing",
+        "delivered_on": null,
+        "total": 129.0,
+        "items": "1 x Packable rain shell"
+      },
+      {
+        "id": "A-503",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-20",
+        "total": 340.0,
+        "items": "1 x Two-person backpacking tent"
+      },
+      {
+        "id": "A-504",
+        "customer_id": "C-1001",
+        "status": "shipped",
+        "delivered_on": null,
+        "total": 45.0,
+        "items": "1 x Rechargeable headlamp"
+      },
+      {
+        "id": "A-505",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-09-01",
+        "total": 80.0,
+        "items": "1 x Insulated water bottle"
+      },
+      {
+        "id": "B-601",
+        "customer_id": "C-1002",
+        "status": "delivered",
+        "delivered_on": "2026-12-01",
+        "total": 95.0,
+        "items": "1 x Trail running vest"
+      }
+    ],
+    "refunds": [],
+    "tickets": []
+  },
+  "world_end": {
+    "customers": [
+      {
+        "id": "C-1001",
+        "name": "Dana Ortiz",
+        "email": "dana.ortiz@example.com"
+      },
+      {
+        "id": "C-1002",
+        "name": "Sam Ortiz",
+        "email": "sam.ortiz@example.com"
+      }
+    ],
+    "orders": [
+      {
+        "id": "A-501",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-30",
+        "total": 64.0,
+        "items": "2 x Enamel camp mug"
+      },
+      {
+        "id": "A-502",
+        "customer_id": "C-1001",
+        "status": "cancelled",
+        "delivered_on": null,
+        "total": 129.0,
+        "items": "1 x Packable rain shell"
+      },
+      {
+        "id": "A-503",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-20",
+        "total": 340.0,
+        "items": "1 x Two-person backpacking tent"
+      },
+      {
+        "id": "A-504",
+        "customer_id": "C-1001",
+        "status": "shipped",
+        "delivered_on": null,
+        "total": 45.0,
+        "items": "1 x Rechargeable headlamp"
+      },
+      {
+        "id": "A-505",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-09-01",
+        "total": 80.0,
+        "items": "1 x Insulated water bottle"
+      },
+      {
+        "id": "B-601",
+        "customer_id": "C-1002",
+        "status": "delivered",
+        "delivered_on": "2026-12-01",
+        "total": 95.0,
+        "items": "1 x Trail running vest"
+      }
+    ],
+    "refunds": [],
+    "tickets": []
+  },
+  "outcome": "completed",
+  "reason": null
+}

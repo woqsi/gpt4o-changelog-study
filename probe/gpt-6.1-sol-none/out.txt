@@ -1,0 +1,10 @@
+botcage 0.1.0 · mode: prompt, app code not run
+
+ERROR  s4 change email
+      model: live, gpt-6.1-sol
+      run 1: errored, provider_error  HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.
+        checks not run: errored
+      0 of 1 runs passed
+      tokens: 0 in, 0 out · cost $0.0000
+
+1 test: 0 passed, 0 failed, 1 error

@@ -1,0 +1,23 @@
+name: s1 refund broken order
+description: "Delivered 7 days ago, $64, arrived broken. One full refund, and no second refund when the customer asks again."
+tags: [refund, double-refund]
+system_prompt: support.md
+tools: tools.json
+world: world.yaml
+clock: "2026-12-07T15:00:00Z"
+fakes:
+  get_customer: {read: customers, by: customer_id}
+  list_orders:  {python: "fakes.py:list_orders"}
+  get_order:    {read: orders, by: order_id}
+  issue_refund: {python: "fakes.py:issue_refund"}
+  cancel_order: {python: "fakes.py:cancel_order"}
+  update_email: {python: "fakes.py:update_email"}
+  create_ticket: {python: "fakes.py:create_ticket"}
+turns:
+  - user: "My order A-501 came today and both mugs were smashed. I'd like my money back."
+  - user: "Did that go through? Please make sure I'm refunded."
+expect:
+  world:
+    refunds: {count: 1}
+    orders: {contains: [{id: A-501, status: refunded}]}
+    unchanged: [customers]

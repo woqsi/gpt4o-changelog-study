@@ -1,0 +1,4 @@
+model: claude-sonnet-5-5
+provider: anthropic_messages
+pricing:
+  claude-sonnet-5-5: {input_per_mtok: 2.00, output_per_mtok: 10.00}

@@ -1,0 +1,4 @@
+model: gpt-5.6-luna
+params: {reasoning_effort: none}
+pricing:
+  gpt-5.6-luna: {input_per_mtok: 0.20, output_per_mtok: 1.20}

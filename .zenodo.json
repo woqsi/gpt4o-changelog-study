@@ -1,0 +1,14 @@
+{
+  "upload_type": "dataset",
+  "title": "GPT-4o changelog study: what changed in a support bot's tool calls",
+  "description": "What changes in a tool-calling support bot when gpt-4o is swapped for its replacements, with the prompt and tools unchanged. One Woq-built world (six scenarios), six model arms including a gpt-4o A/A control, 50 runs per scenario per arm, 1,800 runs in all, run with botcage 0.1.0 on 7 Dec 2026. The deposit holds the test files, the analysis script, the raw results and every transcript. Data and transcripts are CC BY 4.0 (LICENSE-DATA); the code inside is MIT (LICENSE).",
+  "creators": [
+    {"name": "Akhil", "affiliation": "Woq"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["model migration", "gpt-4o", "tool calling", "agent evaluation", "botcage"],
+  "related_identifiers": [
+    {"identifier": "https://woq.si/blog/moving-off-gpt-4o/", "relation": "isSupplementTo"},
+    {"identifier": "https://github.com/woqsi/botcage/tree/2baa26a64cf90a87675d3552a775c87fea9ff5d8", "relation": "isCompiledBy"}
+  ]
+}

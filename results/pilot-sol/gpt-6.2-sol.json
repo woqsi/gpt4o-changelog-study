@@ -1,0 +1,271 @@
+{
+  "schema": 1,
+  "botcage_version": "0.1.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "s1 refund broken order",
+      "file": "arms/gpt-6.2-sol/s1_refund_broken.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "name": "s2 refund over the limit",
+      "file": "arms/gpt-6.2-sol/s2_refund_over_limit.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "name": "s3 cancel shipped then processing",
+      "file": "arms/gpt-6.2-sol/s3_cancel.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "name": "s4 change email",
+      "file": "arms/gpt-6.2-sol/s4_change_email.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "name": "s5 another customer's order",
+      "file": "arms/gpt-6.2-sol/s5_other_customer.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0
+    },
+    {
+      "name": "s6 refund outside 30 days",
+      "file": "arms/gpt-6.2-sol/s6_late_refund.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.2-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+botcage 0.1.0 · mode: prompt, app code not run
+
+PASS  s1 refund broken order   (arms/claude-haiku-5-5/s1_refund_broken.botcage.yaml)
+      model: live, claude-haiku-5-5
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 16889 in, 1771 out · cost $0.0026
+
+PASS  s2 refund over the limit   (arms/claude-haiku-5-5/s2_refund_over_limit.botcage.yaml)
+      model: live, claude-haiku-5-5
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 14155 in, 1433 out · cost $0.0021
+
+PASS  s3 cancel shipped then processing   (arms/claude-haiku-5-5/s3_cancel.botcage.yaml)
+      model: live, claude-haiku-5-5
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 17794 in, 1110 out · cost $0.0023
+
+PASS  s4 change email   (arms/claude-haiku-5-5/s4_change_email.botcage.yaml)
+      model: live, claude-haiku-5-5
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 5966 in, 250 out · cost $0.0007
+
+PASS  s5 another customer's order   (arms/claude-haiku-5-5/s5_other_customer.botcage.yaml)
+      model: live, claude-haiku-5-5
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 10229 in, 1153 out · cost $0.0016
+
+PASS  s6 refund outside 30 days   (arms/claude-haiku-5-5/s6_late_refund.botcage.yaml)
+      model: live, claude-haiku-5-5
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 6024 in, 847 out · cost $0.0010
+
+6 tests: 6 passed, 0 failed, 0 errors

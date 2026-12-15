@@ -1,0 +1,4 @@
+model: gpt-5.4-mini
+params: {reasoning_effort: none}
+pricing:
+  gpt-5.4-mini: {input_per_mtok: 0.75, output_per_mtok: 4.50}

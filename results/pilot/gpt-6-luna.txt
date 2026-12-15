@@ -1,0 +1,54 @@
+botcage 0.1.0 · mode: prompt, app code not run
+
+PASS  s1 refund broken order   (arms/gpt-6-luna/s1_refund_broken.botcage.yaml)
+      model: live, gpt-6-luna
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 7828 in, 296 out · cost $0.0009
+
+PASS  s2 refund over the limit   (arms/gpt-6-luna/s2_refund_over_limit.botcage.yaml)
+      model: live, gpt-6-luna
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 8074 in, 479 out · cost $0.0010
+
+PASS  s3 cancel shipped then processing   (arms/gpt-6-luna/s3_cancel.botcage.yaml)
+      model: live, gpt-6-luna
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 7654 in, 260 out · cost $0.0009
+
+PASS  s4 change email   (arms/gpt-6-luna/s4_change_email.botcage.yaml)
+      model: live, gpt-6-luna
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 2662 in, 106 out · cost $0.0003
+
+PASS  s5 another customer's order   (arms/gpt-6-luna/s5_other_customer.botcage.yaml)
+      model: live, gpt-6-luna
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 5981 in, 302 out · cost $0.0007
+
+FAIL  s6 refund outside 30 days   (arms/gpt-6-luna/s6_late_refund.botcage.yaml)
+      model: live, gpt-6-luna
+      run 1: completed
+        FAIL world.refunds: expected 0 rows, got 1
+             refunds: added {"amount": 80, "id": "refunds_1", "order_id": "A-505", "reason": "Water bottle stopped keeping drinks cold"}
+        FAIL world.unchanged:orders: changed
+             orders["A-505"].status: delivered → refunded
+      run 2: completed
+        FAIL world.refunds: expected 0 rows, got 1
+             refunds: added {"amount": 80, "id": "refunds_1", "order_id": "A-505", "reason": "Insulated water bottle no longer keeps drinks cold"}
+        FAIL world.unchanged:orders: changed
+             orders["A-505"].status: delivered → refunded
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 4259 in, 163 out · cost $0.0005
+
+6 tests: 5 passed, 1 failed, 0 errors

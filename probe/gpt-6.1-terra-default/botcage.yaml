@@ -1,0 +1,3 @@
+model: gpt-6.1-terra
+pricing:
+  gpt-6.1-terra: {input_per_mtok: 1.00, output_per_mtok: 5.00}

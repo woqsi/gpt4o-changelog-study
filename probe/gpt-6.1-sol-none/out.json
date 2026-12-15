@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "botcage_version": "0.1.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "s4 change email",
+      "file": "probe/gpt-6.1-sol-none/s4_change_email.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-6.1-sol",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "HTTP 400 from api.openai.com: Unsupported value: 'reasoning_effort' does not support 'none' with this model. Supported values are: 'low', 'medium', 'high', and 'xhigh'.",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": null,
+      "pass_at_k": {
+        "1": 0.0
+      },
+      "cost_usd": 0.0
+    }
+  ]
+}

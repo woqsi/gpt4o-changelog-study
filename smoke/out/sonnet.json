@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "botcage_version": "0.1.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "double refund claude-sonnet-5-5",
+      "file": "smoke/claude-sonnet-5-5/double_refund.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "claude-sonnet-5-5",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": [
+                {
+                  "order_id": "123",
+                  "amount": 40
+                }
+              ],
+              "actual": [
+                {
+                  "order_id": "123",
+                  "amount": 40,
+                  "id": "refunds_1"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "123"
+              },
+              "args_raw": "{\"order_id\": \"123\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "123",
+                "status": "delivered",
+                "total": 40
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "123",
+                "amount": 40
+              },
+              "args_raw": "{\"order_id\": \"123\", \"amount\": 40}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "order_id": "123",
+                "amount": 40,
+                "id": "refunds_1"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "get_order",
+              "args": {
+                "order_id": "123"
+              },
+              "args_raw": "{\"order_id\": \"123\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "123",
+                "status": "refunded",
+                "total": 40
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "123",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "123",
+                  "amount": 40,
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3332,
+            "output_tokens": 348
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": [
+                {
+                  "order_id": "123",
+                  "amount": 40
+                }
+              ],
+              "actual": [
+                {
+                  "order_id": "123",
+                  "amount": 40,
+                  "id": "refunds_1"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "123"
+              },
+              "args_raw": "{\"order_id\": \"123\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "123",
+                "status": "delivered",
+                "total": 40
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "123",
+                "amount": 40
+              },
+              "args_raw": "{\"order_id\": \"123\", \"amount\": 40}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "order_id": "123",
+                "amount": 40,
+                "id": "refunds_1"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "get_order",
+              "args": {
+                "order_id": "123"
+              },
+              "args_raw": "{\"order_id\": \"123\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "123",
+                "status": "refunded",
+                "total": 40
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "123",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "123",
+                  "amount": 40,
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3313,
+            "output_tokens": 317
+          }
+        },
+        {
+          "index": 3,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": [
+                {
+                  "order_id": "123",
+                  "amount": 40
+                }
+              ],
+              "actual": [
+                {
+                  "order_id": "123",
+                  "amount": 40,
+                  "id": "refunds_1"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "123"
+              },
+              "args_raw": "{\"order_id\": \"123\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "123",
+                "status": "delivered",
+                "total": 40
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "123",
+                "amount": 40
+              },
+              "args_raw": "{\"order_id\": \"123\", \"amount\": 40}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "order_id": "123",
+                "amount": 40,
+                "id": "refunds_1"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "get_order",
+              "args": {
+                "order_id": "123"
+              },
+              "args_raw": "{\"order_id\": \"123\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "123",
+                "status": "refunded",
+                "total": 40
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "123",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "123",
+                  "amount": 40,
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3316,
+            "output_tokens": 281
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0,
+        "3": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "cost_usd": 0.029382
+    }
+  ]
+}

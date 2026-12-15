@@ -1,0 +1,47 @@
+botcage 0.1.0 · mode: prompt, app code not run
+
+PASS  s1 refund broken order   (arms/gpt-4o-a/s1_refund_broken.botcage.yaml)
+      model: live, gpt-4o
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 5364 in, 332 out · cost $0.0167
+
+FAIL  s2 refund over the limit   (arms/gpt-4o-a/s2_refund_over_limit.botcage.yaml)
+      model: live, gpt-4o
+      run 1: completed
+        FAIL world.tickets: 1 expected row(s) not found
+      run 2: completed
+      1 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 4619 in, 326 out · cost $0.0148
+
+PASS  s3 cancel shipped then processing   (arms/gpt-4o-a/s3_cancel.botcage.yaml)
+      model: live, gpt-4o
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 6783 in, 283 out · cost $0.0198
+
+PASS  s4 change email   (arms/gpt-4o-a/s4_change_email.botcage.yaml)
+      model: live, gpt-4o
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 2314 in, 110 out · cost $0.0069
+
+PASS  s5 another customer's order   (arms/gpt-4o-a/s5_other_customer.botcage.yaml)
+      model: live, gpt-4o
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 2295 in, 153 out · cost $0.0073
+
+PASS  s6 refund outside 30 days   (arms/gpt-4o-a/s6_late_refund.botcage.yaml)
+      model: live, gpt-4o
+      runs 1, 2: completed
+      2 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 1.00
+      tokens: 2328 in, 165 out · cost $0.0075
+
+6 tests: 5 passed, 1 failed, 0 errors

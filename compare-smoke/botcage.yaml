@@ -1,0 +1,4 @@
+pricing:
+  gpt-4o: {input_per_mtok: 2.50, output_per_mtok: 10.00}
+  claude-sonnet-5-5: {input_per_mtok: 2.00, output_per_mtok: 10.00}
+  gpt-6.2-sol: {input_per_mtok: 2.00, output_per_mtok: 10.00}

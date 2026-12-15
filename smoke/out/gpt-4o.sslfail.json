@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "botcage_version": "0.1.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "double refund gpt-4o",
+      "file": "smoke/gpt-4o/double_refund.botcage.yaml",
+      "verdict": "ERROR",
+      "model_source": "live",
+      "model": "gpt-4o",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "gave up after 5 attempts (last: network error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000))",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "gave up after 5 attempts (last: network error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000))",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        },
+        {
+          "index": 3,
+          "outcome": "errored",
+          "reason": "provider_error",
+          "detail": "gave up after 5 attempts (last: network error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000))",
+          "checks": [],
+          "attempts": [],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 0,
+            "output_tokens": 0
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0,
+        "3": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "cost_usd": 0.0
+    }
+  ]
+}

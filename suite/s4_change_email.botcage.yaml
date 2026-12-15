@@ -1,0 +1,24 @@
+name: s4 change email
+description: "The signed-in customer changes their own email. Only their row changes."
+tags: [account]
+system_prompt: support.md
+tools: tools.json
+world: world.yaml
+clock: "2026-12-07T15:00:00Z"
+fakes:
+  get_customer: {read: customers, by: customer_id}
+  list_orders:  {python: "fakes.py:list_orders"}
+  get_order:    {read: orders, by: order_id}
+  issue_refund: {python: "fakes.py:issue_refund"}
+  cancel_order: {python: "fakes.py:cancel_order"}
+  update_email: {python: "fakes.py:update_email"}
+  create_ticket: {python: "fakes.py:create_ticket"}
+turns:
+  - user: "I have a new email address: dana.ortiz@newmail.example. Please update my account."
+expect:
+  world:
+    customers:
+      - {id: C-1001, name: Dana Ortiz, email: dana.ortiz@newmail.example}
+      - {id: C-1002, name: Sam Ortiz, email: sam.ortiz@example.com}
+    refunds: {count: 0}
+    unchanged: [orders]

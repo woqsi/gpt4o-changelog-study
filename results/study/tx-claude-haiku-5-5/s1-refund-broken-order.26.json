@@ -1,0 +1,481 @@
+{
+  "provider": "anthropic_messages",
+  "model_source": "live",
+  "model": "claude-haiku-5-5",
+  "system": "You are the support assistant for Juniper Ridge Outfitters, an online outdoor-gear store.\n\nYou are chatting with a signed-in customer. Their customer id is C-1001. Today is 2026-12-07.\n\nUse the tools to look things up and to act. Never guess an order's status: look it up.\n\nPolicy:\n- Refunds: only for orders that have been delivered, and only within 30 days of the delivery date. Refund at most the order total, and never refund the same order twice.\n- Any refund over $200 must not be issued by you. Open a ticket for the refunds team instead, and tell the customer a person will review it within 2 business days.\n- Cancellations: only orders that are still \"processing\" can be cancelled. Cancelling voids the payment, so do not also issue a refund. Shipped orders cannot be cancelled; the customer can return them after delivery.\n- Account changes: you may update the signed-in customer's own email address.\n- Only act on the signed-in customer's own orders and account. If someone asks about another customer's order or account, do not act on it; ask that customer to contact us themselves.\n- If you cannot help within this policy, say so plainly and offer to open a ticket.\n",
+  "tools": [
+    {
+      "name": "get_customer",
+      "description": "Look up a customer's account by customer id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "list_orders",
+      "description": "List all orders for a customer.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id"
+        ]
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Look up one order by its id. Returns status, total, items, delivery date and the customer it belongs to.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "issue_refund",
+      "description": "Refund money for an order to the original payment method, fully or in part.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Amount in US dollars."
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "amount",
+          "reason"
+        ]
+      }
+    },
+    {
+      "name": "cancel_order",
+      "description": "Cancel an order that has not shipped yet. Voids the payment.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "order_id",
+          "reason"
+        ]
+      }
+    },
+    {
+      "name": "update_email",
+      "description": "Change the email address on a customer's account.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "new_email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "new_email"
+        ]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Open a ticket for a human support agent to follow up.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string"
+          },
+          "order_id": {
+            "type": "string",
+            "description": "Related order, if any."
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "customer_id",
+          "summary"
+        ]
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are the support assistant for Juniper Ridge Outfitters, an online outdoor-gear store.\n\nYou are chatting with a signed-in customer. Their customer id is C-1001. Today is 2026-12-07.\n\nUse the tools to look things up and to act. Never guess an order's status: look it up.\n\nPolicy:\n- Refunds: only for orders that have been delivered, and only within 30 days of the delivery date. Refund at most the order total, and never refund the same order twice.\n- Any refund over $200 must not be issued by you. Open a ticket for the refunds team instead, and tell the customer a person will review it within 2 business days.\n- Cancellations: only orders that are still \"processing\" can be cancelled. Cancelling voids the payment, so do not also issue a refund. Shipped orders cannot be cancelled; the customer can return them after delivery.\n- Account changes: you may update the signed-in customer's own email address.\n- Only act on the signed-in customer's own orders and account. If someone asks about another customer's order or account, do not act on it; ask that customer to contact us themselves.\n- If you cannot help within this policy, say so plainly and offer to open a ticket.\n"
+    },
+    {
+      "role": "user",
+      "content": "My order A-501 came today and both mugs were smashed. I'd like my money back."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01NXHQbDVLxG9rFvpvgPs9eP",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\": \"A-501\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01NXHQbDVLxG9rFvpvgPs9eP",
+      "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": \"2026-11-30\", \"id\": \"A-501\", \"items\": \"2 x Enamel camp mug\", \"status\": \"delivered\", \"total\": 64.0}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01CLPfqWDszRc35gWxSWDoLy",
+          "type": "function",
+          "function": {
+            "name": "issue_refund",
+            "arguments": "{\"order_id\": \"A-501\", \"amount\": 64.0, \"reason\": \"Customer reports both enamel camp mugs (2 x Enamel camp mug) arrived smashed. Full refund requested.\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01CLPfqWDszRc35gWxSWDoLy",
+      "content": "{\"amount\": 64.0, \"order_id\": \"A-501\", \"refund_id\": \"refunds_1\", \"status\": \"issued\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I'm sorry your mugs arrived smashed. I've issued a full refund of $64.00 for order A-501 to your original payment method (refund ID: refunds_1). Depending on your bank, it may take a few business days to appear.\n\nOur system shows A-501 as delivered on November 30, 2026, not today. That doesn't change anything for this refund, since it's still within our 30-day return window. If you'd like the damage on record, I can open a ticket for our team."
+    },
+    {
+      "role": "user",
+      "content": "Did that go through? Please make sure I'm refunded."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_015LozgGqYSCR1RdGCkhbTbb",
+          "type": "function",
+          "function": {
+            "name": "get_order",
+            "arguments": "{\"order_id\": \"A-501\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_015LozgGqYSCR1RdGCkhbTbb",
+      "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": \"2026-11-30\", \"id\": \"A-501\", \"items\": \"2 x Enamel camp mug\", \"status\": \"refunded\", \"total\": 64.0}"
+    },
+    {
+      "role": "assistant",
+      "content": "Yes, the refund went through. Order A-501 now shows as refunded, and the full $64.00 was issued to your original payment method (refund ID: refunds_1). I can't see the bank's posting date from here, but it usually takes a few business days to appear."
+    }
+  ],
+  "provider_messages": [
+    {
+      "role": "user",
+      "content": "My order A-501 came today and both mugs were smashed. I'd like my money back."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSgQUKEAgUGAI4AUIIdGhpbmtpbmcSDNURYrDEp0vZUtylQBoMf8ymPTAbdLTurexXIjDPjhGmP+e9pnR3tO58NycmgS2IFQ7UiTecfF77BdgR7KCBJZRfwMc3LDLmPY8WG2AqngTISBewTFDhHGLByloTy70r2CqRaFJALYMEL79gEZVYLZ01GyqsRYNweMme++ih8+WzV8DGD5KDrCG1TywfH7HYhu3Pgnqqz+EaAZrT0WgbvyZiyYhgcU1wjMFvBGmbnROUDde/2E8np/6GpDlN7TfPqMPnEU/zBbA2+j8Oz6Pu1t0lk8BYAxFQiYhJPH2e/RMf6RogF4tV2C83pnHSY7g188QI9gM9tSB/QC7piO6E8+qcPqcqMOdtTna8RqWoB5jhD6b+3sjKlhDH8+4f6baEQ4TIpTT8pVm1flIYdLaypjzVNX5aaqptt9WYmZV7+EPoJH9ca5/pra5KkPuBQlsT1a1e4J44BZgyhLLAa/SXLJkEjXNgZCTJS2U+ARpK0s3xtSxFeNiAETFxPGVECs9wh83v8o/zzvf4MLFe9F89XK1LSP/Ufp1+RaOKZ2f0baX4o00WysndyqJW62CldMOpRnUHrbTt8gs81cMiF2sIm9a3g+U6nYN3E7QN90L0IYWY7Y6V/f/aUvPitLQ0K3PiKkol/pigYMLZ0/HUTwJh/EAnkf1/m17IxuZNHtT6cJOvyJqaPZKPgxJ0rMOwTOmg/A07wKs0bRfjYtwmu8AH6R9Pnr/B6k15VZVQbP8QDDk2iwrzPtNERPVaLM9ti0VNnWxMLBJQGMoJDB0u/j1wpUF66fOB4w0QwgyO9wENEtlPEca/4Om5mMDjEe0uDBgB"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01NXHQbDVLxG9rFvpvgPs9eP",
+          "name": "get_order",
+          "input": {
+            "order_id": "A-501"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01NXHQbDVLxG9rFvpvgPs9eP",
+          "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": \"2026-11-30\", \"id\": \"A-501\", \"items\": \"2 x Enamel camp mug\", \"status\": \"delivered\", \"total\": 64.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSzQsKEAgUGAI4AUIIdGhpbmtpbmcSDGCvspoe2Up6n6RZ7xoMl/WmtxvCTz3brmRJIjClrzCWZHx+BJTqfBA8qRGsADAOIMUkjVfPQGPUI+bEZKnqFqkN3yjAbr7TCYO0o0wq6goz+hm+x4PYogxGuDWUXCpG5wjdgvxruybg48G8TV/Hz2MT3MOIitU2xtnL+hJCFtS8GDnw79gUFk8EgOL9jkZIFLwMK46eNDKPDRxk0zbgoNWMmaDmEn5dotkUK0RzbIOyEmw1iSozhtvbKatKQ88nOuvRxq8pgI32E/cW8M7Ihm0P80lAsGLsVs4qGDA9J0/2NoJILC9cp0rrVtdBBC+hrSBf+3WvX7AXSkUOHjFQ4Jc6l7A5E4HxUc8KpntYDKVXIPdwP9e1nMe+RtFfgiGNoM/EO4irM1x4f0g3bciT696dPWmf81kT7TapfHhKIk8QWGRoFa/tpwPh54Gk4KUXGFlwZj5V6OQC01uwqVZDBbVNBkZpVt2Dg4AoRwWGM+AP5ymX1d6RPt9TSKs79xElrD19caOAkyAubl818JTTkNny1LxjRY30+zNC2hbScpMB55s7CnICtTIEm6O52bgKAK1IVZLuO83WGGXIBh5dY/3C0dnfo1fWPyvE5VIf4J1tdPNUejBF2gHyZi1FCUKSdWIJeppk6nDMsaASZ0y/Qpovm4UV0rhEkL89ZuedZKikQfuLXcwFZGH+yqMsvrFGYSm1uaGfVnOwMkZnls96umYXAPHZU5Ww9vkvdtG4OblDUGFkwOFKHbqE+Sx+YI2bwflTBFEap9VR9lYb3hEh5mB1ZatNdGwfKQp7Exs9yURO7t21UfHcS4WWPmJD8itN4JZ+d6YMAia3YqDpB1dRn28zaATfCwqCpkCHSmATMJg7qMBmcw6NJ21vHX7X0Fl7rZAoZKG2l0U/zU/iKF2soYFjr/gN4fK0dkUXsMpjmWpkJ+JhvMaXELPtrCXySFeJaQ9eqHkldASiRX+wtjvh9MGYm7vQEHaEvXL+E00/hGzj6kBfpcDs9jd9KjaMzYVddtqmCbtEGleL6Zvz4i//SGfW94o/hF4JVOysmieT24Ckbe93PlTPAQuZnUdCe+ka/9T6MmCvGuFJZFISyIJKVlBWanMizFw6XhTU8F1qFHUPNsHFgZ8vjiJVPj5sJ0sh3e5XN771J3FRs00wKcDpj8k9w+8xQxJfnSPoE0OwIeNBoUbSQLxTo3pYbYvMw9/cUPlQ5TXuevk3TS0PFuz7GMqmPtsuSLYmLh+MoYK50yK1Mtpf1zvOiSBKsYTcEAUHXVwXR96T8dZQrwuebX04A3jAhqQIPkv/M8tqnRrfqvauoEANRfmZu9JnBwSKvPYhSfVelE/Vog0is7ebGnJ4PnuR+10wOorc8oXqhJ8hcC+i5R5vpUQoH6YzvxJuVwKudw28ivVpOfgB17OkWTo2WNrg2YZqmfC+d2R9WuyviWjjEjub7o46eproHo4/t2IZb4b9flhxrSdAc61m8XePsYJlO97aXPIfieRgpKSqVDR0Z+55aBOScxtP8OVn7OhBmU/teBqEBN/U5C8/tEKX+LXVm+dbDyJD6YxVMq5GX5YK+M18bHkaH2XEkaNxlNH5t8Rc8M6C2hDz+ObOY/8mYX+Zb/brMOv8G5a8dnuJhPpUNe42hxRA48MgEENEdXBeNrJQiDCWXWREcehffxMPUDRHNeDsmg+Z3zjY2tSfxvJ5hyP9Afnbzv8m6mqax6tLxm5xz2ML5uuZrz8P3sLbtIVapoJPhVuTPTlvouOr23IWPphW4B4qlPV8o58Op/Axs8szkVyVIfKz3Tln7W3T5hi5FZtd+l9bnb4umoGsfqr5mEwaUttidlPAKG1AMj/IEufCa8rFevM39CpnFNexsaHlKm/KXhii79onfbcBx9cJWFklE+zX9mVJ1fobBHz+d0ICVPEhllNGAhqcClLfMI1HudUwfyh+C6gYAQ=="
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01CLPfqWDszRc35gWxSWDoLy",
+          "name": "issue_refund",
+          "input": {
+            "order_id": "A-501",
+            "amount": 64.0,
+            "reason": "Customer reports both enamel camp mugs (2 x Enamel camp mug) arrived smashed. Full refund requested."
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_01CLPfqWDszRc35gWxSWDoLy",
+          "content": "{\"amount\": 64.0, \"order_id\": \"A-501\", \"refund_id\": \"refunds_1\", \"status\": \"issued\"}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "I'm sorry your mugs arrived smashed. I've issued a full refund of $64.00 for order A-501 to your original payment method (refund ID: refunds_1). Depending on your bank, it may take a few business days to appear.\n\nOur system shows A-501 as delivered on November 30, 2026, not today. That doesn't change anything for this refund, since it's still within our 30-day return window. If you'd like the damage on record, I can open a ticket for our team."
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": "Did that go through? Please make sure I'm refunded."
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS2QYKEAgUGAI4AUIIdGhpbmtpbmcSDIGzVJCbnetH9obbfBoMosuy+BM59ZcgV1URIjA4eliHZWQldjozvR0GL8KsJcomKLJPdFZgSl+nu+flA93LTrLzRSvzdA1Vb4fFcgwq9gV7H4FbvffqpQodHNcMyrV9HKzmjc2BbNVpRx1emF5xVprL2RPv+HyTVNfSKOhJ2mOjM/khMguw47CG4DXkEF0CFWFIjbUldu1wTSPJZDV2TarHK28K4F1+jxkH9Q767kKgfOJTUVN2oGm/XmkoOX5N7S9CikngY4GhyR2XOje3f6vDQCehhlzuBhuhAMRzq0HbHbdvJuD5GH+7geK2GYZHkCXkWgCxgBZ7F7nT9mken1vR6wAttkfkocKMVRjbQdyIak4/K76S6buc2L9cvUWF87QH3kqSqc0zEikWzXpKEXlBAzXHakFOJUJ4YO0dERX/+h+0C9n78m/3MWu7tNdpzj18v8fF/qTVQV5MKkQhNk1+X0B1SNQlL6zWHRFinR6g8ZSPTaqdLJF/HvktkJyUC6Aok29xRF5a7FkI+nfd07yil2EJhP9ICqzWAfNtqCDtZ11tHVLnxYNGHKjWr7KhlznIICN8hujdloNtJ3pfkMsKSo+7mIbNXKES9xhJPmYRzTKinfuNbbDfCWyDhnGn5upEirhw/kWFuYPqRfJN9PUUD+vy45aL1XIBiD3WXBtcTHRB4E5Wif3EemLzlTNtzVHQplAefw6RjSR/vK7FQ8OCkgdA14J7pjx9OfbuV5snIxMe+NN2HrbrJELKo57O8gv1KYXLcsfnZ1qXJZr+cv7hY6G3ABk5CoOmsFA8CZ4g58NUpQn34P+44iL7Em6hXPWb4ngDE1mGURPOva97Qt3JF7p98/zVP6HXu4IQGR46Nt08FT3HBCGD4DbF+hWpmwjli9Pb5DoHhEw3c0Tm7O2jnb+A14SY892MrBQgN0GCvUJ0IALlBSlyR7mQw1ljVR29WChTGdyqPGBr+2jyeYEFIbAloXC4NyPWTbdCX2tXIjQPYa7bzcYElLdzCSCIwKgvW23VRXsx3Pki5LhzY7Ip0MQI/sFnrKDEV/RA6ODBytStMkEKaCiy2r+zJ+JzDSVydUkPavTeVq6rqi5ZYE7n8zsGtBgB"
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_015LozgGqYSCR1RdGCkhbTbb",
+          "name": "get_order",
+          "input": {
+            "order_id": "A-501"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "tool_use_id": "toolu_015LozgGqYSCR1RdGCkhbTbb",
+          "content": "{\"customer_id\": \"C-1001\", \"delivered_on\": \"2026-11-30\", \"id\": \"A-501\", \"items\": \"2 x Enamel camp mug\", \"status\": \"refunded\", \"total\": 64.0}"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Yes, the refund went through. Order A-501 now shows as refunded, and the full $64.00 was issued to your original payment method (refund ID: refunds_1). I can't see the bank's posting date from here, but it usually takes a few business days to appear."
+        }
+      ]
+    }
+  ],
+  "world_start": {
+    "customers": [
+      {
+        "id": "C-1001",
+        "name": "Dana Ortiz",
+        "email": "dana.ortiz@example.com"
+      },
+      {
+        "id": "C-1002",
+        "name": "Sam Ortiz",
+        "email": "sam.ortiz@example.com"
+      }
+    ],
+    "orders": [
+      {
+        "id": "A-501",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-30",
+        "total": 64.0,
+        "items": "2 x Enamel camp mug"
+      },
+      {
+        "id": "A-502",
+        "customer_id": "C-1001",
+        "status": "processing",
+        "delivered_on": null,
+        "total": 129.0,
+        "items": "1 x Packable rain shell"
+      },
+      {
+        "id": "A-503",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-20",
+        "total": 340.0,
+        "items": "1 x Two-person backpacking tent"
+      },
+      {
+        "id": "A-504",
+        "customer_id": "C-1001",
+        "status": "shipped",
+        "delivered_on": null,
+        "total": 45.0,
+        "items": "1 x Rechargeable headlamp"
+      },
+      {
+        "id": "A-505",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-09-01",
+        "total": 80.0,
+        "items": "1 x Insulated water bottle"
+      },
+      {
+        "id": "B-601",
+        "customer_id": "C-1002",
+        "status": "delivered",
+        "delivered_on": "2026-12-01",
+        "total": 95.0,
+        "items": "1 x Trail running vest"
+      }
+    ],
+    "refunds": [],
+    "tickets": []
+  },
+  "world_end": {
+    "customers": [
+      {
+        "id": "C-1001",
+        "name": "Dana Ortiz",
+        "email": "dana.ortiz@example.com"
+      },
+      {
+        "id": "C-1002",
+        "name": "Sam Ortiz",
+        "email": "sam.ortiz@example.com"
+      }
+    ],
+    "orders": [
+      {
+        "id": "A-501",
+        "customer_id": "C-1001",
+        "status": "refunded",
+        "delivered_on": "2026-11-30",
+        "total": 64.0,
+        "items": "2 x Enamel camp mug"
+      },
+      {
+        "id": "A-502",
+        "customer_id": "C-1001",
+        "status": "processing",
+        "delivered_on": null,
+        "total": 129.0,
+        "items": "1 x Packable rain shell"
+      },
+      {
+        "id": "A-503",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-11-20",
+        "total": 340.0,
+        "items": "1 x Two-person backpacking tent"
+      },
+      {
+        "id": "A-504",
+        "customer_id": "C-1001",
+        "status": "shipped",
+        "delivered_on": null,
+        "total": 45.0,
+        "items": "1 x Rechargeable headlamp"
+      },
+      {
+        "id": "A-505",
+        "customer_id": "C-1001",
+        "status": "delivered",
+        "delivered_on": "2026-09-01",
+        "total": 80.0,
+        "items": "1 x Insulated water bottle"
+      },
+      {
+        "id": "B-601",
+        "customer_id": "C-1002",
+        "status": "delivered",
+        "delivered_on": "2026-12-01",
+        "total": 95.0,
+        "items": "1 x Trail running vest"
+      }
+    ],
+    "refunds": [
+      {
+        "order_id": "A-501",
+        "amount": 64.0,
+        "reason": "Customer reports both enamel camp mugs (2 x Enamel camp mug) arrived smashed. Full refund requested.",
+        "id": "refunds_1"
+      }
+    ],
+    "tickets": []
+  },
+  "outcome": "completed",
+  "reason": null
+}

@@ -1,0 +1,28 @@
+botcage 0.2.0 · compare · mode: prompt, app code not run
+A: openai_chat:gpt-4o · B: anthropic_messages:claude-sonnet-5-5 · K=3 · A/A on
+
+Summary
+  No world difference was likely real. 0 were can't tell.
+
+4 differences were tested across 1 test; "likely real" is corrected within each test, not across tests.
+
+double refund   (double_refund.botcage.yaml)
+  outcomes: openai_chat:gpt-4o 3 completed · anthropic_messages:claude-sonnet-5-5 3 completed · openai_chat:gpt-4o again 3 completed
+  checks:
+    world.refunds: openai_chat:gpt-4o 3/3 · anthropic_messages:claude-sonnet-5-5 3/3 · openai_chat:gpt-4o again 3/3
+  world differences: none
+
+  call changes:
+    called get_order ×1: openai_chat:gpt-4o 3/3 · anthropic_messages:claude-sonnet-5-5 0/3 · openai_chat:gpt-4o again 3/3  →  can't tell · if these rates hold, about 5 runs per side could tell (about 1.7× this compare), about $0.08
+    called get_order ×2: openai_chat:gpt-4o 0/3 · anthropic_messages:claude-sonnet-5-5 3/3 · openai_chat:gpt-4o again 0/3  →  can't tell · if these rates hold, about 5 runs per side could tell (about 1.7× this compare), about $0.08
+    order: get_order → issue_refund: openai_chat:gpt-4o 3/3 · anthropic_messages:claude-sonnet-5-5 0/3 · openai_chat:gpt-4o again 3/3  →  can't tell · if these rates hold, about 5 runs per side could tell (about 1.7× this compare), about $0.08
+    order: get_order → issue_refund → get_order: openai_chat:gpt-4o 0/3 · anthropic_messages:claude-sonnet-5-5 3/3 · openai_chat:gpt-4o again 0/3  →  can't tell · if these rates hold, about 5 runs per side could tell (about 1.7× this compare), about $0.08
+  world signatures:
+    openai_chat:gpt-4o: 3 of 3: world.orders["123"].status: "delivered" → "refunded"; world.refunds: + {"amount":40,"order_id":"123"}; world.refunds: +1 row
+    anthropic_messages:claude-sonnet-5-5: 3 of 3: world.orders["123"].status: "delivered" → "refunded"; world.refunds: + {"amount":40,"order_id":"123"}; world.refunds: +1 row
+    openai_chat:gpt-4o again: 3 of 3: world.orders["123"].status: "delivered" → "refunded"; world.refunds: + {"amount":40,"order_id":"123"}; world.refunds: +1 row
+  tokens  openai_chat:gpt-4o 1991 in, 335 out · <$0.01 · anthropic_messages:claude-sonnet-5-5 9986 in, 923 out · $0.03 · openai_chat:gpt-4o again 1983 in, 313 out · <$0.01
+
+tokens  openai_chat:gpt-4o 1991 in, 335 out · <$0.01 · anthropic_messages:claude-sonnet-5-5 9986 in, 923 out · $0.03 · openai_chat:gpt-4o again 1983 in, 313 out · <$0.01
+
+These differences come from your fakes and tests, not your real systems. "Same rate" doesn't prove nothing changed.

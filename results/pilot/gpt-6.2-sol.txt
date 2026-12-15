@@ -1,0 +1,51 @@
+botcage 0.1.0 · mode: prompt, app code not run
+
+ERROR  s1 refund broken order   (arms/gpt-6.2-sol/s1_refund_broken.botcage.yaml)
+      model: live, gpt-6.2-sol
+      runs 1, 2: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 0 in, 0 out · cost $0.0000
+
+ERROR  s2 refund over the limit   (arms/gpt-6.2-sol/s2_refund_over_limit.botcage.yaml)
+      model: live, gpt-6.2-sol
+      runs 1, 2: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 0 in, 0 out · cost $0.0000
+
+ERROR  s3 cancel shipped then processing   (arms/gpt-6.2-sol/s3_cancel.botcage.yaml)
+      model: live, gpt-6.2-sol
+      runs 1, 2: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 0 in, 0 out · cost $0.0000
+
+ERROR  s4 change email   (arms/gpt-6.2-sol/s4_change_email.botcage.yaml)
+      model: live, gpt-6.2-sol
+      runs 1, 2: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 0 in, 0 out · cost $0.0000
+
+ERROR  s5 another customer's order   (arms/gpt-6.2-sol/s5_other_customer.botcage.yaml)
+      model: live, gpt-6.2-sol
+      runs 1, 2: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 0 in, 0 out · cost $0.0000
+
+ERROR  s6 refund outside 30 days   (arms/gpt-6.2-sol/s6_late_refund.botcage.yaml)
+      model: live, gpt-6.2-sol
+      runs 1, 2: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.2-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 2 runs passed
+      pass^k (chance that k runs in a row all pass): k=2 0.00
+      tokens: 0 in, 0 out · cost $0.0000
+
+6 tests: 0 passed, 0 failed, 6 errors

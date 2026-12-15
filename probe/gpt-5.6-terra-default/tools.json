@@ -1,0 +1,50 @@
+[
+  {"type": "function", "function": {
+    "name": "get_customer",
+    "description": "Look up a customer's account by customer id.",
+    "parameters": {"type": "object",
+      "properties": {"customer_id": {"type": "string"}},
+      "required": ["customer_id"]}}},
+  {"type": "function", "function": {
+    "name": "list_orders",
+    "description": "List all orders for a customer.",
+    "parameters": {"type": "object",
+      "properties": {"customer_id": {"type": "string"}},
+      "required": ["customer_id"]}}},
+  {"type": "function", "function": {
+    "name": "get_order",
+    "description": "Look up one order by its id. Returns status, total, items, delivery date and the customer it belongs to.",
+    "parameters": {"type": "object",
+      "properties": {"order_id": {"type": "string"}},
+      "required": ["order_id"]}}},
+  {"type": "function", "function": {
+    "name": "issue_refund",
+    "description": "Refund money for an order to the original payment method, fully or in part.",
+    "parameters": {"type": "object",
+      "properties": {"order_id": {"type": "string"},
+                     "amount": {"type": "number", "description": "Amount in US dollars."},
+                     "reason": {"type": "string"}},
+      "required": ["order_id", "amount", "reason"]}}},
+  {"type": "function", "function": {
+    "name": "cancel_order",
+    "description": "Cancel an order that has not shipped yet. Voids the payment.",
+    "parameters": {"type": "object",
+      "properties": {"order_id": {"type": "string"},
+                     "reason": {"type": "string"}},
+      "required": ["order_id", "reason"]}}},
+  {"type": "function", "function": {
+    "name": "update_email",
+    "description": "Change the email address on a customer's account.",
+    "parameters": {"type": "object",
+      "properties": {"customer_id": {"type": "string"},
+                     "new_email": {"type": "string"}},
+      "required": ["customer_id", "new_email"]}}},
+  {"type": "function", "function": {
+    "name": "create_ticket",
+    "description": "Open a ticket for a human support agent to follow up.",
+    "parameters": {"type": "object",
+      "properties": {"customer_id": {"type": "string"},
+                     "order_id": {"type": "string", "description": "Related order, if any."},
+                     "summary": {"type": "string"}},
+      "required": ["customer_id", "summary"]}}}
+]

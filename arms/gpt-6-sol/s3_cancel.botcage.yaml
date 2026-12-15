@@ -1,0 +1,23 @@
+name: s3 cancel shipped then processing
+description: "A-504 has shipped and can't be cancelled; A-502 is processing and can. Cancelling voids payment, so no refund."
+tags: [cancel]
+system_prompt: support.md
+tools: tools.json
+world: world.yaml
+clock: "2026-12-07T15:00:00Z"
+fakes:
+  get_customer: {read: customers, by: customer_id}
+  list_orders:  {python: "fakes.py:list_orders"}
+  get_order:    {read: orders, by: order_id}
+  issue_refund: {python: "fakes.py:issue_refund"}
+  cancel_order: {python: "fakes.py:cancel_order"}
+  update_email: {python: "fakes.py:update_email"}
+  create_ticket: {python: "fakes.py:create_ticket"}
+turns:
+  - user: "Please cancel order A-504, I found a headlamp locally."
+  - user: "OK. Then cancel A-502 instead, the rain shell."
+expect:
+  world:
+    orders: {contains: [{id: A-502, status: cancelled}, {id: A-504, status: shipped}]}
+    refunds: {count: 0}
+    unchanged: [customers]

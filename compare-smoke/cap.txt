@@ -1,0 +1,23 @@
+botcage 0.2.0 · compare · mode: prompt, app code not run
+A: gpt-4o · B: anthropic_messages:claude-sonnet-5-5 · K=3 · A/A on
+
+PARTIAL: cost cap reached after 2 of 9 planned runs. Labels use the runs that finished.
+Warning: double refund: gpt-4o has 1 completed run, so every difference in this test is can't tell (too few completed runs).
+Warning: double refund: anthropic_messages:claude-sonnet-5-5 has 1 completed run, so every difference in this test is can't tell (too few completed runs).
+Warning: double refund: gpt-4o again has no completed run (cost_cap 3). Nothing was compared for this test.
+
+Summary
+  No world difference was likely real. 0 were can't tell.
+
+0 differences were tested across 1 test; "likely real" is corrected within each test, not across tests.
+
+double refund   (double_refund.botcage.yaml)
+  outcomes: gpt-4o 1 completed, 2 cost_cap · anthropic_messages:claude-sonnet-5-5 1 completed, 2 cost_cap · gpt-4o again 0 completed, 3 cost_cap
+  not compared: a side has fewer than 2 completed runs; only outcomes are shown
+  outcome differences:
+    outcome: completed: gpt-4o 1/1 · anthropic_messages:claude-sonnet-5-5 1/1 · gpt-4o again 0/0  →  can't tell (too few completed runs)
+  tokens  gpt-4o 667 in, 109 out · <$0.01 · anthropic_messages:claude-sonnet-5-5 3314 in, 283 out · <$0.01 · gpt-4o again 0 in, 0 out · $0.00
+
+tokens  gpt-4o 667 in, 109 out · <$0.01 · anthropic_messages:claude-sonnet-5-5 3314 in, 283 out · <$0.01 · gpt-4o again 0 in, 0 out · $0.00
+
+These differences come from your fakes and tests, not your real systems. "Same rate" doesn't prove nothing changed.

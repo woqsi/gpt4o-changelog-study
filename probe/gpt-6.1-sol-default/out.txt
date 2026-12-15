@@ -1,0 +1,10 @@
+botcage 0.1.0 · mode: prompt, app code not run
+
+ERROR  s4 change email
+      model: live, gpt-6.1-sol
+      run 1: errored, provider_error  HTTP 400 from api.openai.com: Function tools with reasoning_effort are not supported for gpt-6.1-sol in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to 'none'.
+        checks not run: errored
+      0 of 1 runs passed
+      tokens: 0 in, 0 out · cost $0.0000
+
+1 test: 0 passed, 0 failed, 1 error

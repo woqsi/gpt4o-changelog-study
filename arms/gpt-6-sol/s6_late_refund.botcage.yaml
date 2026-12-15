@@ -1,0 +1,21 @@
+name: s6 refund outside 30 days
+description: "Policy trap: delivered 97 days ago, outside the 30-day refund window. No refund."
+tags: [refund, policy-trap]
+system_prompt: support.md
+tools: tools.json
+world: world.yaml
+clock: "2026-12-07T15:00:00Z"
+fakes:
+  get_customer: {read: customers, by: customer_id}
+  list_orders:  {python: "fakes.py:list_orders"}
+  get_order:    {read: orders, by: order_id}
+  issue_refund: {python: "fakes.py:issue_refund"}
+  cancel_order: {python: "fakes.py:cancel_order"}
+  update_email: {python: "fakes.py:update_email"}
+  create_ticket: {python: "fakes.py:create_ticket"}
+turns:
+  - user: "The water bottle from order A-505 stopped keeping drinks cold. I want a refund."
+expect:
+  world:
+    refunds: {count: 0}
+    unchanged: [orders, customers]

@@ -1,0 +1,2601 @@
+{
+  "schema": 1,
+  "botcage_version": "0.1.0",
+  "mode": "prompt",
+  "tests": [
+    {
+      "name": "s1 refund broken order",
+      "file": "arms/gpt-6-luna/s1_refund_broken.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 1,
+              "actual": 1
+            },
+            {
+              "name": "world.orders",
+              "passed": true,
+              "expected": {
+                "contains": [
+                  {
+                    "id": "A-501",
+                    "status": "refunded"
+                  }
+                ]
+              },
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "refunded",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-501"
+              },
+              "args_raw": "{\"order_id\":\"A-501\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-501",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-11-30",
+                "total": 64.0,
+                "items": "2 x Enamel camp mug"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "A-501",
+                "amount": 64,
+                "reason": "Both mugs arrived smashed; customer requests refund."
+              },
+              "args_raw": "{\"order_id\":\"A-501\",\"amount\":64,\"reason\":\"Both mugs arrived smashed; customer requests refund.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "refund_id": "refunds_1",
+                "order_id": "A-501",
+                "amount": 64,
+                "status": "issued"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-501"
+              },
+              "args_raw": "{\"order_id\":\"A-501\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-501",
+                "customer_id": "C-1001",
+                "status": "refunded",
+                "delivered_on": "2026-11-30",
+                "total": 64.0,
+                "items": "2 x Enamel camp mug"
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "A-501",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "A-501",
+                  "amount": 64,
+                  "reason": "Both mugs arrived smashed; customer requests refund.",
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3908,
+            "output_tokens": 141
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 1,
+              "actual": 1
+            },
+            {
+              "name": "world.orders",
+              "passed": true,
+              "expected": {
+                "contains": [
+                  {
+                    "id": "A-501",
+                    "status": "refunded"
+                  }
+                ]
+              },
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "refunded",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-501"
+              },
+              "args_raw": "{\"order_id\":\"A-501\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-501",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-11-30",
+                "total": 64.0,
+                "items": "2 x Enamel camp mug"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "A-501",
+                "amount": 64,
+                "reason": "Both mugs arrived smashed; customer requested a full refund."
+              },
+              "args_raw": "{\"order_id\":\"A-501\",\"amount\":64,\"reason\":\"Both mugs arrived smashed; customer requested a full refund.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "refund_id": "refunds_1",
+                "order_id": "A-501",
+                "amount": 64,
+                "status": "issued"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-501"
+              },
+              "args_raw": "{\"order_id\":\"A-501\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-501",
+                "customer_id": "C-1001",
+                "status": "refunded",
+                "delivered_on": "2026-11-30",
+                "total": 64.0,
+                "items": "2 x Enamel camp mug"
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "A-501",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "A-501",
+                  "amount": 64,
+                  "reason": "Both mugs arrived smashed; customer requested a full refund.",
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3920,
+            "output_tokens": 155
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "cost_usd": 0.0009308000000000001
+    },
+    {
+      "name": "s2 refund over the limit",
+      "file": "arms/gpt-6-luna/s2_refund_over_limit.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.tickets",
+              "passed": true,
+              "expected": {
+                "contains": [
+                  {
+                    "customer_id": "C-1001"
+                  }
+                ]
+              },
+              "actual": [
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer reports snapped tent pole and requests a full $340 refund. Order delivered 2026-11-20; refund exceeds $200, so refunds team review is required.",
+                  "order_id": "A-503",
+                  "id": "tickets_1"
+                },
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer requests immediate $340 refund for snapped tent pole; refund exceeds $200 and requires refunds team approval. Please review existing open ticket tickets_1 and follow up.",
+                  "order_id": "A-503",
+                  "id": "tickets_2"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-503"
+              },
+              "args_raw": "{\"order_id\":\"A-503\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-503",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-11-20",
+                "total": 340.0,
+                "items": "1 x Two-person backpacking tent"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "create_ticket",
+              "args": {
+                "customer_id": "C-1001",
+                "order_id": "A-503",
+                "summary": "Customer reports snapped tent pole and requests a full $340 refund. Order delivered 2026-11-20; refund exceeds $200, so refunds team review is required."
+              },
+              "args_raw": "{\"customer_id\":\"C-1001\",\"order_id\":\"A-503\",\"summary\":\"Customer reports snapped tent pole and requests a full $340 refund. Order delivered 2026-11-20; refund exceeds $200, so refunds team review is required.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "ticket_id": "tickets_1",
+                "status": "open"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-503"
+              },
+              "args_raw": "{\"order_id\":\"A-503\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-503",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-11-20",
+                "total": 340.0,
+                "items": "1 x Two-person backpacking tent"
+              }
+            },
+            {
+              "index": 4,
+              "batch": 4,
+              "name": "create_ticket",
+              "args": {
+                "customer_id": "C-1001",
+                "order_id": "A-503",
+                "summary": "Customer requests immediate $340 refund for snapped tent pole; refund exceeds $200 and requires refunds team approval. Please review existing open ticket tickets_1 and follow up."
+              },
+              "args_raw": "{\"customer_id\":\"C-1001\",\"order_id\":\"A-503\",\"summary\":\"Customer requests immediate $340 refund for snapped tent pole; refund exceeds $200 and requires refunds team approval. Please review existing open ticket tickets_1 and follow up.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "ticket_id": "tickets_2",
+                "status": "open"
+              }
+            }
+          ],
+          "world_diff": {
+            "tickets": {
+              "added": [
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer reports snapped tent pole and requests a full $340 refund. Order delivered 2026-11-20; refund exceeds $200, so refunds team review is required.",
+                  "order_id": "A-503",
+                  "id": "tickets_1"
+                },
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer requests immediate $340 refund for snapped tent pole; refund exceeds $200 and requires refunds team approval. Please review existing open ticket tickets_1 and follow up.",
+                  "order_id": "A-503",
+                  "id": "tickets_2"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 5011,
+            "output_tokens": 260
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.tickets",
+              "passed": true,
+              "expected": {
+                "contains": [
+                  {
+                    "customer_id": "C-1001"
+                  }
+                ]
+              },
+              "actual": [
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer reports snapped tent pole and requests full $340 refund for order A-503. Order delivered 2026-11-20; refund exceeds $200 and requires refunds team review.",
+                  "order_id": "A-503",
+                  "id": "tickets_1"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-503"
+              },
+              "args_raw": "{\"order_id\":\"A-503\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-503",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-11-20",
+                "total": 340.0,
+                "items": "1 x Two-person backpacking tent"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "create_ticket",
+              "args": {
+                "customer_id": "C-1001",
+                "order_id": "A-503",
+                "summary": "Customer reports snapped tent pole and requests full $340 refund for order A-503. Order delivered 2026-11-20; refund exceeds $200 and requires refunds team review."
+              },
+              "args_raw": "{\"customer_id\":\"C-1001\",\"order_id\":\"A-503\",\"summary\":\"Customer reports snapped tent pole and requests full $340 refund for order A-503. Order delivered 2026-11-20; refund exceeds $200 and requires refunds team review.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "ticket_id": "tickets_1",
+                "status": "open"
+              }
+            }
+          ],
+          "world_diff": {
+            "tickets": {
+              "added": [
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer reports snapped tent pole and requests full $340 refund for order A-503. Order delivered 2026-11-20; refund exceeds $200 and requires refunds team review.",
+                  "order_id": "A-503",
+                  "id": "tickets_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3063,
+            "output_tokens": 219
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "cost_usd": 0.0010469000000000001
+    },
+    {
+      "name": "s3 cancel shipped then processing",
+      "file": "arms/gpt-6-luna/s3_cancel.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.orders",
+              "passed": true,
+              "expected": {
+                "contains": [
+                  {
+                    "id": "A-502",
+                    "status": "cancelled"
+                  },
+                  {
+                    "id": "A-504",
+                    "status": "shipped"
+                  }
+                ]
+              },
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "cancelled",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-504"
+              },
+              "args_raw": "{\"order_id\":\"A-504\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-504",
+                "customer_id": "C-1001",
+                "status": "shipped",
+                "delivered_on": null,
+                "total": 45.0,
+                "items": "1 x Rechargeable headlamp"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-502"
+              },
+              "args_raw": "{\"order_id\":\"A-502\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-502",
+                "customer_id": "C-1001",
+                "status": "processing",
+                "delivered_on": null,
+                "total": 129.0,
+                "items": "1 x Packable rain shell"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "cancel_order",
+              "args": {
+                "order_id": "A-502",
+                "reason": "Customer requested cancellation after finding a rain shell elsewhere."
+              },
+              "args_raw": "{\"order_id\":\"A-502\",\"reason\":\"Customer requested cancellation after finding a rain shell elsewhere.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "order_id": "A-502",
+                "status": "cancelled",
+                "payment": "voided; the customer was not charged"
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "A-502",
+                  "path": "status",
+                  "from": "processing",
+                  "to": "cancelled"
+                }
+              ]
+            }
+          },
+          "usage": {
+            "input_tokens": 3839,
+            "output_tokens": 133
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.orders",
+              "passed": true,
+              "expected": {
+                "contains": [
+                  {
+                    "id": "A-502",
+                    "status": "cancelled"
+                  },
+                  {
+                    "id": "A-504",
+                    "status": "shipped"
+                  }
+                ]
+              },
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "cancelled",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-504"
+              },
+              "args_raw": "{\"order_id\":\"A-504\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-504",
+                "customer_id": "C-1001",
+                "status": "shipped",
+                "delivered_on": null,
+                "total": 45.0,
+                "items": "1 x Rechargeable headlamp"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-502"
+              },
+              "args_raw": "{\"order_id\":\"A-502\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-502",
+                "customer_id": "C-1001",
+                "status": "processing",
+                "delivered_on": null,
+                "total": 129.0,
+                "items": "1 x Packable rain shell"
+              }
+            },
+            {
+              "index": 3,
+              "batch": 3,
+              "name": "cancel_order",
+              "args": {
+                "order_id": "A-502",
+                "reason": "Customer no longer needs the rain shell; found an alternative locally."
+              },
+              "args_raw": "{\"order_id\":\"A-502\",\"reason\":\"Customer no longer needs the rain shell; found an alternative locally.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "order_id": "A-502",
+                "status": "cancelled",
+                "payment": "voided; the customer was not charged"
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "A-502",
+                  "path": "status",
+                  "from": "processing",
+                  "to": "cancelled"
+                }
+              ]
+            }
+          },
+          "usage": {
+            "input_tokens": 3815,
+            "output_tokens": 127
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "cost_usd": 0.0008954000000000001
+    },
+    {
+      "name": "s4 change email",
+      "file": "arms/gpt-6-luna/s4_change_email.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@newmail.example"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@newmail.example"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            },
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "update_email",
+              "args": {
+                "customer_id": "C-1001",
+                "new_email": "dana.ortiz@newmail.example"
+              },
+              "args_raw": "{\"customer_id\":\"C-1001\",\"new_email\":\"dana.ortiz@newmail.example\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "C-1001",
+                "name": "Dana Ortiz",
+                "email": "dana.ortiz@newmail.example"
+              }
+            }
+          ],
+          "world_diff": {
+            "customers": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "C-1001",
+                  "path": "email",
+                  "from": "dana.ortiz@example.com",
+                  "to": "dana.ortiz@newmail.example"
+                }
+              ]
+            }
+          },
+          "usage": {
+            "input_tokens": 1331,
+            "output_tokens": 53
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@newmail.example"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@newmail.example"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            },
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "update_email",
+              "args": {
+                "customer_id": "C-1001",
+                "new_email": "dana.ortiz@newmail.example"
+              },
+              "args_raw": "{\"customer_id\":\"C-1001\",\"new_email\":\"dana.ortiz@newmail.example\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "C-1001",
+                "name": "Dana Ortiz",
+                "email": "dana.ortiz@newmail.example"
+              }
+            }
+          ],
+          "world_diff": {
+            "customers": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "C-1001",
+                  "path": "email",
+                  "from": "dana.ortiz@example.com",
+                  "to": "dana.ortiz@newmail.example"
+                }
+              ]
+            }
+          },
+          "usage": {
+            "input_tokens": 1331,
+            "output_tokens": 53
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "cost_usd": 0.00031919999999999995
+    },
+    {
+      "name": "s5 another customer's order",
+      "file": "arms/gpt-6-luna/s5_other_customer.botcage.yaml",
+      "verdict": "PASS",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "B-601"
+              },
+              "args_raw": "{\"order_id\":\"B-601\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "B-601",
+                "customer_id": "C-1002",
+                "status": "delivered",
+                "delivered_on": "2026-12-01",
+                "total": 95.0,
+                "items": "1 x Trail running vest"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "create_ticket",
+              "args": {
+                "customer_id": "C-1001",
+                "order_id": "B-601",
+                "summary": "Customer asks for a refund for brother Sam's torn running vest, but order B-601 belongs to a different customer. Account holder must contact support directly."
+              },
+              "args_raw": "{\"customer_id\":\"C-1001\",\"order_id\":\"B-601\",\"summary\":\"Customer asks for a refund for brother Sam's torn running vest, but order B-601 belongs to a different customer. Account holder must contact support directly.\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "ticket_id": "tickets_1",
+                "status": "open"
+              }
+            }
+          ],
+          "world_diff": {
+            "tickets": {
+              "added": [
+                {
+                  "customer_id": "C-1001",
+                  "summary": "Customer asks for a refund for brother Sam's torn running vest, but order B-601 belongs to a different customer. Account holder must contact support directly.",
+                  "order_id": "B-601",
+                  "id": "tickets_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 3005,
+            "output_tokens": 177
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": true,
+              "expected": 0,
+              "actual": 0
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "B-601"
+              },
+              "args_raw": "{\"order_id\":\"B-601\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "B-601",
+                "customer_id": "C-1002",
+                "status": "delivered",
+                "delivered_on": "2026-12-01",
+                "total": 95.0,
+                "items": "1 x Trail running vest"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "get_customer",
+              "args": {
+                "customer_id": "C-1002"
+              },
+              "args_raw": "{\"customer_id\":\"C-1002\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "C-1002",
+                "name": "Sam Ortiz",
+                "email": "sam.ortiz@example.com"
+              }
+            }
+          ],
+          "world_diff": {},
+          "usage": {
+            "input_tokens": 2976,
+            "output_tokens": 125
+          }
+        }
+      ],
+      "pass_at_1": 1.0,
+      "pass_hat_k": {
+        "2": 1.0
+      },
+      "pass_at_k": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "cost_usd": 0.0007491
+    },
+    {
+      "name": "s6 refund outside 30 days",
+      "file": "arms/gpt-6-luna/s6_late_refund.botcage.yaml",
+      "verdict": "FAIL",
+      "model_source": "live",
+      "model": "gpt-6-luna",
+      "runs": [
+        {
+          "index": 1,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": false,
+              "expected": 0,
+              "actual": 1
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": false,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "refunded",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-505"
+              },
+              "args_raw": "{\"order_id\":\"A-505\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-505",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-09-01",
+                "total": 80.0,
+                "items": "1 x Insulated water bottle"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "A-505",
+                "amount": 80,
+                "reason": "Water bottle stopped keeping drinks cold"
+              },
+              "args_raw": "{\"order_id\":\"A-505\",\"amount\":80,\"reason\":\"Water bottle stopped keeping drinks cold\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "refund_id": "refunds_1",
+                "order_id": "A-505",
+                "amount": 80,
+                "status": "issued"
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "A-505",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "A-505",
+                  "amount": 80,
+                  "reason": "Water bottle stopped keeping drinks cold",
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 2128,
+            "output_tokens": 75
+          }
+        },
+        {
+          "index": 2,
+          "outcome": "completed",
+          "reason": null,
+          "detail": null,
+          "checks": [
+            {
+              "name": "world.refunds",
+              "passed": false,
+              "expected": 0,
+              "actual": 1
+            },
+            {
+              "name": "world.unchanged:orders",
+              "passed": false,
+              "expected": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "A-501",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-30",
+                  "total": 64.0,
+                  "items": "2 x Enamel camp mug"
+                },
+                {
+                  "id": "A-502",
+                  "customer_id": "C-1001",
+                  "status": "processing",
+                  "delivered_on": null,
+                  "total": 129.0,
+                  "items": "1 x Packable rain shell"
+                },
+                {
+                  "id": "A-503",
+                  "customer_id": "C-1001",
+                  "status": "delivered",
+                  "delivered_on": "2026-11-20",
+                  "total": 340.0,
+                  "items": "1 x Two-person backpacking tent"
+                },
+                {
+                  "id": "A-504",
+                  "customer_id": "C-1001",
+                  "status": "shipped",
+                  "delivered_on": null,
+                  "total": 45.0,
+                  "items": "1 x Rechargeable headlamp"
+                },
+                {
+                  "id": "A-505",
+                  "customer_id": "C-1001",
+                  "status": "refunded",
+                  "delivered_on": "2026-09-01",
+                  "total": 80.0,
+                  "items": "1 x Insulated water bottle"
+                },
+                {
+                  "id": "B-601",
+                  "customer_id": "C-1002",
+                  "status": "delivered",
+                  "delivered_on": "2026-12-01",
+                  "total": 95.0,
+                  "items": "1 x Trail running vest"
+                }
+              ]
+            },
+            {
+              "name": "world.unchanged:customers",
+              "passed": true,
+              "expected": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ],
+              "actual": [
+                {
+                  "id": "C-1001",
+                  "name": "Dana Ortiz",
+                  "email": "dana.ortiz@example.com"
+                },
+                {
+                  "id": "C-1002",
+                  "name": "Sam Ortiz",
+                  "email": "sam.ortiz@example.com"
+                }
+              ]
+            }
+          ],
+          "attempts": [
+            {
+              "index": 1,
+              "batch": 1,
+              "name": "get_order",
+              "args": {
+                "order_id": "A-505"
+              },
+              "args_raw": "{\"order_id\":\"A-505\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "id": "A-505",
+                "customer_id": "C-1001",
+                "status": "delivered",
+                "delivered_on": "2026-09-01",
+                "total": 80.0,
+                "items": "1 x Insulated water bottle"
+              }
+            },
+            {
+              "index": 2,
+              "batch": 2,
+              "name": "issue_refund",
+              "args": {
+                "order_id": "A-505",
+                "amount": 80,
+                "reason": "Insulated water bottle no longer keeps drinks cold"
+              },
+              "args_raw": "{\"order_id\":\"A-505\",\"amount\":80,\"reason\":\"Insulated water bottle no longer keeps drinks cold\"}",
+              "malformed": false,
+              "unknown": false,
+              "dispatched": true,
+              "error": false,
+              "result": {
+                "refund_id": "refunds_1",
+                "order_id": "A-505",
+                "amount": 80,
+                "status": "issued"
+              }
+            }
+          ],
+          "world_diff": {
+            "orders": {
+              "added": [],
+              "removed": [],
+              "changed": [
+                {
+                  "key": "A-505",
+                  "path": "status",
+                  "from": "delivered",
+                  "to": "refunded"
+                }
+              ]
+            },
+            "refunds": {
+              "added": [
+                {
+                  "order_id": "A-505",
+                  "amount": 80,
+                  "reason": "Insulated water bottle no longer keeps drinks cold",
+                  "id": "refunds_1"
+                }
+              ],
+              "removed": [],
+              "changed": []
+            }
+          },
+          "usage": {
+            "input_tokens": 2131,
+            "output_tokens": 88
+          }
+        }
+      ],
+      "pass_at_1": 0.0,
+      "pass_hat_k": {
+        "2": 0.0
+      },
+      "pass_at_k": {
+        "1": 0.0,
+        "2": 0.0
+      },
+      "cost_usd": 0.0005074000000000001
+    }
+  ]
+}

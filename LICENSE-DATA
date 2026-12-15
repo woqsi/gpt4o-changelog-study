@@ -1,0 +1,19 @@
+Data, transcripts, results and write-ups in this repository
+
+Copyright (c) 2026 Woq
+
+The data, transcripts, results and write-ups in this repository are licensed
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+This covers results/, probe/, smoke/ and compare-smoke/ outputs, ledger.csv,
+results-study.log and the Markdown files. The code (*.py, *.sh and the test
+files in suite/ and arms/) is licensed under the MIT licence in LICENSE.
+
+You may share and adapt this material for any purpose, including commercially,
+as long as you give appropriate credit, link to the licence, and say if you
+made changes.
+
+Suggested credit: "GPT-4o changelog study, Woq (2026),
+https://github.com/woqsi/gpt4o-changelog-study, CC BY 4.0".
+
+Full licence text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/

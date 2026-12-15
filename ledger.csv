@@ -1,0 +1,93 @@
+when_utc,label,test,model,vendor,runs,input_tokens,output_tokens,cost_usd,botcage_cost_usd,json
+2026-12-07T13:41:17,smoke-gpt-4o,double refund gpt-4o,gpt-4o,openai,3,0,0,0.000000,0.0,smoke/out/gpt-4o.json
+2026-12-07T13:41:44,smoke-gpt-4o,double refund gpt-4o,gpt-4o,openai,3,1998,332,0.008315,0.008315,smoke/out/gpt-4o.json
+2026-12-07T13:42:27,smoke-sonnet,double refund claude-sonnet-5-5,claude-sonnet-5-5,anthropic,3,9961,946,0.029382,0.029382,smoke/out/sonnet.json
+2026-12-07T13:45:43,pilot:gpt-6.2-sol,s1 refund broken order,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot/gpt-6.2-sol.json
+2026-12-07T13:45:43,pilot:gpt-6.2-sol,s2 refund over the limit,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot/gpt-6.2-sol.json
+2026-12-07T13:45:43,pilot:gpt-6.2-sol,s3 cancel shipped then processing,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot/gpt-6.2-sol.json
+2026-12-07T13:45:43,pilot:gpt-6.2-sol,s4 change email,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot/gpt-6.2-sol.json
+2026-12-07T13:45:43,pilot:gpt-6.2-sol,s5 another customer's order,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot/gpt-6.2-sol.json
+2026-12-07T13:45:43,pilot:gpt-6.2-sol,s6 refund outside 30 days,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot/gpt-6.2-sol.json
+2026-12-07T13:46:27,pilot:gpt-4o-a,s1 refund broken order,gpt-4o,openai,2,5364,332,0.016730,0.016730000000000002,results/pilot/gpt-4o-a.json
+2026-12-07T13:46:27,pilot:gpt-4o-a,s2 refund over the limit,gpt-4o,openai,2,4619,326,0.014807,0.014807500000000001,results/pilot/gpt-4o-a.json
+2026-12-07T13:46:27,pilot:gpt-4o-a,s3 cancel shipped then processing,gpt-4o,openai,2,6783,283,0.019787,0.0197875,results/pilot/gpt-4o-a.json
+2026-12-07T13:46:27,pilot:gpt-4o-a,s4 change email,gpt-4o,openai,2,2314,110,0.006885,0.0068850000000000005,results/pilot/gpt-4o-a.json
+2026-12-07T13:46:27,pilot:gpt-4o-a,s5 another customer's order,gpt-4o,openai,2,2295,153,0.007268,0.0072675000000000005,results/pilot/gpt-4o-a.json
+2026-12-07T13:46:27,pilot:gpt-4o-a,s6 refund outside 30 days,gpt-4o,openai,2,2328,165,0.007470,0.007469999999999999,results/pilot/gpt-4o-a.json
+2026-12-07T13:46:41,pilot:claude-haiku-5-5,s1 refund broken order,claude-haiku-5-5,anthropic,2,16889,1771,0.002574,0.0025744,results/pilot/claude-haiku-5-5.json
+2026-12-07T13:46:41,pilot:claude-haiku-5-5,s2 refund over the limit,claude-haiku-5-5,anthropic,2,14155,1433,0.002132,0.002132,results/pilot/claude-haiku-5-5.json
+2026-12-07T13:46:41,pilot:claude-haiku-5-5,s3 cancel shipped then processing,claude-haiku-5-5,anthropic,2,17794,1110,0.002334,0.0023344,results/pilot/claude-haiku-5-5.json
+2026-12-07T13:46:41,pilot:claude-haiku-5-5,s4 change email,claude-haiku-5-5,anthropic,2,5966,250,0.000722,0.0007216,results/pilot/claude-haiku-5-5.json
+2026-12-07T13:46:41,pilot:claude-haiku-5-5,s5 another customer's order,claude-haiku-5-5,anthropic,2,10229,1153,0.001599,0.0015994000000000002,results/pilot/claude-haiku-5-5.json
+2026-12-07T13:46:41,pilot:claude-haiku-5-5,s6 refund outside 30 days,claude-haiku-5-5,anthropic,2,6024,847,0.001026,0.0010259,results/pilot/claude-haiku-5-5.json
+2026-12-07T13:46:49,pilot:gpt-6-luna,s1 refund broken order,gpt-6-luna,openai,2,7828,296,0.000931,0.0009308000000000001,results/pilot/gpt-6-luna.json
+2026-12-07T13:46:49,pilot:gpt-6-luna,s2 refund over the limit,gpt-6-luna,openai,2,8074,479,0.001047,0.0010469000000000001,results/pilot/gpt-6-luna.json
+2026-12-07T13:46:49,pilot:gpt-6-luna,s3 cancel shipped then processing,gpt-6-luna,openai,2,7654,260,0.000895,0.0008954000000000001,results/pilot/gpt-6-luna.json
+2026-12-07T13:46:49,pilot:gpt-6-luna,s4 change email,gpt-6-luna,openai,2,2662,106,0.000319,0.00031919999999999995,results/pilot/gpt-6-luna.json
+2026-12-07T13:46:49,pilot:gpt-6-luna,s5 another customer's order,gpt-6-luna,openai,2,5981,302,0.000749,0.0007491,results/pilot/gpt-6-luna.json
+2026-12-07T13:46:49,pilot:gpt-6-luna,s6 refund outside 30 days,gpt-6-luna,openai,2,4259,163,0.000507,0.0005074000000000001,results/pilot/gpt-6-luna.json
+2026-12-07T13:46:53,pilot:claude-sonnet-5-5,s1 refund broken order,claude-sonnet-5-5,anthropic,2,18753,1257,0.050076,0.050075999999999996,results/pilot/claude-sonnet-5-5.json
+2026-12-07T13:46:53,pilot:claude-sonnet-5-5,s2 refund over the limit,claude-sonnet-5-5,anthropic,2,13845,1166,0.039350,0.039349999999999996,results/pilot/claude-sonnet-5-5.json
+2026-12-07T13:46:53,pilot:claude-sonnet-5-5,s3 cancel shipped then processing,claude-sonnet-5-5,anthropic,2,16723,744,0.040886,0.040886,results/pilot/claude-sonnet-5-5.json
+2026-12-07T13:46:53,pilot:claude-sonnet-5-5,s4 change email,claude-sonnet-5-5,anthropic,2,5966,251,0.014442,0.014442,results/pilot/claude-sonnet-5-5.json
+2026-12-07T13:46:53,pilot:claude-sonnet-5-5,s5 another customer's order,claude-sonnet-5-5,anthropic,2,9638,854,0.027816,0.027816,results/pilot/claude-sonnet-5-5.json
+2026-12-07T13:46:53,pilot:claude-sonnet-5-5,s6 refund outside 30 days,claude-sonnet-5-5,anthropic,2,5952,429,0.016194,0.016194,results/pilot/claude-sonnet-5-5.json
+2026-12-07T13:47:17,pilot-sol:gpt-6.2-sol,s1 refund broken order,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot-sol/gpt-6.2-sol.json
+2026-12-07T13:47:17,pilot-sol:gpt-6.2-sol,s2 refund over the limit,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot-sol/gpt-6.2-sol.json
+2026-12-07T13:47:17,pilot-sol:gpt-6.2-sol,s3 cancel shipped then processing,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot-sol/gpt-6.2-sol.json
+2026-12-07T13:47:17,pilot-sol:gpt-6.2-sol,s4 change email,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot-sol/gpt-6.2-sol.json
+2026-12-07T13:47:17,pilot-sol:gpt-6.2-sol,s5 another customer's order,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot-sol/gpt-6.2-sol.json
+2026-12-07T13:47:17,pilot-sol:gpt-6.2-sol,s6 refund outside 30 days,gpt-6.2-sol,openai,2,0,0,0.000000,0.0,results/pilot-sol/gpt-6.2-sol.json
+2026-12-07T13:47:33,probe:gpt-5.6-terra-default,s4 change email,gpt-5.6-terra,openai,1,0,0,0.000000,0.0,probe/gpt-5.6-terra-default/out.json
+2026-12-07T13:47:33,probe:gpt-6.1-terra-default,s4 change email,gpt-6.1-terra,openai,1,0,0,0.000000,0.0,probe/gpt-6.1-terra-default/out.json
+2026-12-07T13:47:34,probe:gpt-6-sol-default,s4 change email,gpt-6-sol,openai,1,0,0,0.000000,0.0,probe/gpt-6-sol-default/out.json
+2026-12-07T13:47:34,probe:gpt-6.1-sol-default,s4 change email,gpt-6.1-sol,openai,1,0,0,0.000000,0.0,probe/gpt-6.1-sol-default/out.json
+2026-12-07T13:47:34,probe:gpt-6.1-sol-none,s4 change email,gpt-6.1-sol,openai,1,0,0,0.000000,0.0,probe/gpt-6.1-sol-none/out.json
+2026-12-07T13:47:34,probe:gpt-5.6-luna-default,s4 change email,gpt-5.6-luna,openai,1,0,0,0.000000,0.0,probe/gpt-5.6-luna-default/out.json
+2026-12-07T13:47:35,probe:gpt-5.4-default,s4 change email,gpt-5.4,openai,1,1331,55,0.004152,0.0041525,probe/gpt-5.4-default/out.json
+2026-12-07T13:47:35,probe:gpt-5.6-luna-none,s4 change email,gpt-5.6-luna,openai,1,1331,56,0.000333,0.00033339999999999997,probe/gpt-5.6-luna-none/out.json
+2026-12-07T13:47:35,probe:gpt-5.6-terra-none,s4 change email,gpt-5.6-terra,openai,1,1331,53,0.003298,0.0032979999999999997,probe/gpt-5.6-terra-none/out.json
+2026-12-07T13:47:36,probe:gpt-6-sol-none,s4 change email,gpt-6-sol,openai,1,1331,53,0.003192,0.003192,probe/gpt-6-sol-none/out.json
+2026-12-07T13:47:37,probe:gpt-5.4-mini-default,s4 change email,gpt-5.4-mini,openai,1,2079,76,0.001901,0.0019012500000000002,probe/gpt-5.4-mini-default/out.json
+2026-12-07T13:47:38,probe:gpt-5.4-mini-none,s4 change email,gpt-5.4-mini,openai,1,2079,76,0.001901,0.0019012500000000002,probe/gpt-5.4-mini-none/out.json
+2026-12-07T13:47:38,probe:gpt-6.1-terra-none,s4 change email,gpt-6.1-terra,openai,1,1331,56,0.001611,0.001611,probe/gpt-6.1-terra-none/out.json
+2026-12-07T13:47:38,probe:gpt-5.4-none,s4 change email,gpt-5.4,openai,1,1331,58,0.004197,0.0041975,probe/gpt-5.4-none/out.json
+2026-12-07T14:09:21,study:gpt-4o-b,s1 refund broken order,gpt-4o,openai,50,135148,8843,0.426300,0.4263,results/study/gpt-4o-b.json
+2026-12-07T14:09:21,study:gpt-4o-b,s2 refund over the limit,gpt-4o,openai,50,135051,10420,0.441828,0.44182750000000004,results/study/gpt-4o-b.json
+2026-12-07T14:09:21,study:gpt-4o-b,s3 cancel shipped then processing,gpt-4o,openai,50,169922,6923,0.494035,0.494035,results/study/gpt-4o-b.json
+2026-12-07T14:09:21,study:gpt-4o-b,s4 change email,gpt-4o,openai,50,59154,2863,0.176515,0.17651499999999998,results/study/gpt-4o-b.json
+2026-12-07T14:09:21,study:gpt-4o-b,s5 another customer's order,gpt-4o,openai,50,57662,3781,0.181965,0.18196500000000002,results/study/gpt-4o-b.json
+2026-12-07T14:09:21,study:gpt-4o-b,s6 refund outside 30 days,gpt-4o,openai,50,59368,4047,0.188890,0.18889,results/study/gpt-4o-b.json
+2026-12-07T14:09:34,study:gpt-4o-a,s1 refund broken order,gpt-4o,openai,50,134857,8838,0.425523,0.4255225,results/study/gpt-4o-a.json
+2026-12-07T14:09:34,study:gpt-4o-a,s2 refund over the limit,gpt-4o,openai,50,137647,10883,0.452947,0.4529475,results/study/gpt-4o-a.json
+2026-12-07T14:09:34,study:gpt-4o-a,s3 cancel shipped then processing,gpt-4o,openai,50,171076,6972,0.497410,0.49741,results/study/gpt-4o-a.json
+2026-12-07T14:09:34,study:gpt-4o-a,s4 change email,gpt-4o,openai,50,58502,2911,0.175365,0.175365,results/study/gpt-4o-a.json
+2026-12-07T14:09:34,study:gpt-4o-a,s5 another customer's order,gpt-4o,openai,50,57673,3860,0.182782,0.1827825,results/study/gpt-4o-a.json
+2026-12-07T14:09:34,study:gpt-4o-a,s6 refund outside 30 days,gpt-4o,openai,50,59678,3931,0.188505,0.18850499999999998,results/study/gpt-4o-a.json
+2026-12-07T14:12:54,study:gpt-6-sol,s1 refund broken order,gpt-6-sol,openai,50,191155,7246,0.454770,0.45477,results/study/gpt-6-sol.json
+2026-12-07T14:12:54,study:gpt-6-sol,s2 refund over the limit,gpt-6-sol,openai,50,154344,11166,0.420348,0.420348,results/study/gpt-6-sol.json
+2026-12-07T14:12:54,study:gpt-6-sol,s3 cancel shipped then processing,gpt-6-sol,openai,50,192246,6731,0.451802,0.451802,results/study/gpt-6-sol.json
+2026-12-07T14:12:54,study:gpt-6-sol,s4 change email,gpt-6-sol,openai,50,66550,2650,0.159600,0.1596,results/study/gpt-6-sol.json
+2026-12-07T14:12:54,study:gpt-6-sol,s5 another customer's order,gpt-6-sol,openai,50,66525,4438,0.177430,0.17743,results/study/gpt-6-sol.json
+2026-12-07T14:12:54,study:gpt-6-sol,s6 refund outside 30 days,gpt-6-sol,openai,50,66900,4159,0.175390,0.17539,results/study/gpt-6-sol.json
+2026-12-07T14:13:33,study:claude-haiku-5-5,s1 refund broken order,claude-haiku-5-5,anthropic,50,463427,40833,0.066759,0.0667592,results/study/claude-haiku-5-5.json
+2026-12-07T14:13:33,study:claude-haiku-5-5,s2 refund over the limit,claude-haiku-5-5,anthropic,50,353288,35468,0.053063,0.0530628,results/study/claude-haiku-5-5.json
+2026-12-07T14:13:33,study:claude-haiku-5-5,s3 cancel shipped then processing,claude-haiku-5-5,anthropic,50,439882,26012,0.056994,0.05699420000000001,results/study/claude-haiku-5-5.json
+2026-12-07T14:13:33,study:claude-haiku-5-5,s4 change email,claude-haiku-5-5,anthropic,50,149150,6267,0.018049,0.0180485,results/study/claude-haiku-5-5.json
+2026-12-07T14:13:33,study:claude-haiku-5-5,s5 another customer's order,claude-haiku-5-5,anthropic,50,244694,28977,0.038958,0.038957900000000004,results/study/claude-haiku-5-5.json
+2026-12-07T14:13:33,study:claude-haiku-5-5,s6 refund outside 30 days,claude-haiku-5-5,anthropic,50,149907,21141,0.025561,0.0255612,results/study/claude-haiku-5-5.json
+2026-12-07T14:15:03,study:gpt-6-luna,s1 refund broken order,gpt-6-luna,openai,50,195827,6917,0.023041,0.0230412,results/study/gpt-6-luna.json
+2026-12-07T14:15:03,study:gpt-6-luna,s2 refund over the limit,gpt-6-luna,openai,50,173564,10804,0.022758,0.0227584,results/study/gpt-6-luna.json
+2026-12-07T14:15:03,study:gpt-6-luna,s3 cancel shipped then processing,gpt-6-luna,openai,50,207786,7847,0.024702,0.0247021,results/study/gpt-6-luna.json
+2026-12-07T14:15:03,study:gpt-6-luna,s4 change email,gpt-6-luna,openai,50,69542,2746,0.008327,0.0083272,results/study/gpt-6-luna.json
+2026-12-07T14:15:03,study:gpt-6-luna,s5 another customer's order,gpt-6-luna,openai,50,150744,9245,0.019697,0.019696900000000003,results/study/gpt-6-luna.json
+2026-12-07T14:15:03,study:gpt-6-luna,s6 refund outside 30 days,gpt-6-luna,openai,50,106605,4001,0.012661,0.012661,results/study/gpt-6-luna.json
+2026-12-07T18:13:54,study:claude-sonnet-5-5 (interrupted),run cut off by session end before botcage wrote JSON; usage lost; booked at a full arm's estimated cost (300 runs x $0.0157 from pilot) to stay conservative,claude-sonnet-5-5,anthropic,,,,4.710000,,(estimate)
+2026-12-07T18:16:14,compare-smoke:0.2.0,"botcage compare live smoke (3 runs: main, skip, cap); OpenAI sides, cost from compare JSON usage",gpt-4o,openai,,,,0.030435,,(estimate)
+2026-12-07T18:16:14,compare-smoke:0.2.0,"botcage compare live smoke; Anthropic side, cost from compare JSON usage",claude-sonnet-5-5,anthropic,,,,0.038660,,(estimate)
+2026-12-07T18:16:22,study:claude-sonnet-5-5:s4_change_email,s4 change email,claude-sonnet-5-5,anthropic,50,149150,6318,0.361480,0.36148,results/study/sonnet-parts/s4_change_email.json
+2026-12-07T18:16:58,study:claude-sonnet-5-5:s6_late_refund,s6 refund outside 30 days,claude-sonnet-5-5,anthropic,50,148800,10709,0.404690,0.40469,results/study/sonnet-parts/s6_late_refund.json
+2026-12-07T18:18:19,study:claude-sonnet-5-5:s3_cancel,s3 cancel shipped then processing,claude-sonnet-5-5,anthropic,50,416887,18275,1.016524,1.016524,results/study/sonnet-parts/s3_cancel.json
+2026-12-07T18:18:29,study:claude-sonnet-5-5:s5_other_customer,s5 another customer's order,claude-sonnet-5-5,anthropic,50,240202,21066,0.691064,0.691064,results/study/sonnet-parts/s5_other_customer.json
+2026-12-07T18:18:50,study:claude-sonnet-5-5:s2_refund_over_limit,s2 refund over the limit,claude-sonnet-5-5,anthropic,50,338285,26762,0.944190,0.9441900000000001,results/study/sonnet-parts/s2_refund_over_limit.json
+2026-12-07T18:21:45,study:claude-sonnet-5-5:s1_refund_broken,s1 refund broken order,claude-sonnet-5-5,anthropic,50,467281,30794,1.242502,1.242502,results/study/sonnet-parts/s1_refund_broken.json

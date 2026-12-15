@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this study, please cite it as below."
+title: "GPT-4o changelog study: what changed in a support bot's tool calls"
+abstract: "What changes in a tool-calling support bot when gpt-4o is swapped for its replacements, with the prompt and tools unchanged. One Woq-built world (six scenarios), six model arms including a gpt-4o A/A control, 50 runs per scenario per arm, 1,800 runs in all, run with botcage 0.1.0 on 7 Dec 2026. Code is MIT; data and transcripts are CC BY 4.0 (see LICENSE-DATA)."
+type: dataset
+authors:
+  - given-names: Akhil
+    affiliation: Woq
+repository-code: "https://github.com/woqsi/gpt4o-changelog-study"
+url: "https://woq.si/blog/moving-off-gpt-4o/"
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-12-15
+keywords:
+  - model migration
+  - gpt-4o
+  - tool calling
+  - agent evaluation
+  - botcage
